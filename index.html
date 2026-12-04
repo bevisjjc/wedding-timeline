@@ -463,7 +463,7 @@ const SECTIONS = [
     "**06:30** 彩妝師至新郎家化新郎媽媽",
     "**08:30** 莉茵去新郎家接彩妝師"],
    notes:["莉茵 Dring **05:00** 到場（2 位）｜平面攝影 MR2 **06:30** 到場（2 位）",
-          "男方主婚人：父 傅學勲／母 王明珠｜女方主婚人：父 岳　牧／母 黃玉琳"]},
+          "男方主婚人：父 傅學勳／母 王明珠｜女方主婚人：父 岳　牧／母 黃玉琳"]},
   {id:"a2", s:"08:30", e:"09:00", t:"迎娶預備", lines:[
     "男方結車彩／迎娶預備出發／迎娶人員**全部上車**",
     "男方迎娶人員：**新郎／伴郎**",
@@ -472,7 +472,7 @@ const SECTIONS = [
   {id:"a3", s:"09:00", e:"09:15", t:"迎娶出發 ＋ 新娘換裝", parts:[
     {h:"男方　迎娶出發", lines:["男方迎娶出發，出發禮車安排："],
      cars:["第一台車：司機（鄭仲呈）、伴郎*3","第二台車：司機（黃貞瑞）、新郎","第三台車：司機（賴晁偉）"],
-     prep:[["m","捧花、儀式包、米篩、防風打火機、短鞭炮、帶路雞"]],
+     prep:[["m","捧花、儀式紅包、米篩、防風打火機、短鞭炮、帶路雞"]],
      notes:["!!＊平面攝影視情況一機至男方家拍攝!!"]},
     {h:"女方　新娘換裝", lines:["媽媽進房協助新娘梳頭、Luna 協助引導十梳詞"], prep:[["f","排梳"]]}
   ]},
@@ -549,7 +549,7 @@ const SECTIONS = [
           "便當 **17:00 送到**，伴郎江景宸確認 15 份＋發送"]},
   {id:"n3", s:"17:00", e:"18:00", t:"迎賓", lines:[
     "收禮、發餅方式：**分開收禮、女方發餅**",
-    "男方收禮、招待人員：**劉允灯、李欣怡**",
+    "男方收禮、招待人員：**劉允灴、李欣怡**",
     "女方收禮、招待人員：**岳彣、黃玉芬**",
     "發餅人員：**Lucy**",
     "工作人員便當（已向萊特薇庭訂購）：**15 份**（Luna、助理、新秘、助理、平面*2、動態*2、花藝*7）"],
@@ -593,7 +593,7 @@ const SECTIONS = [
   {id:"n8", s:"20:35", e:"20:40", t:"致詞", lines:[
     "**伴郎江景宸**上台致詞 → **新郎**致詞"],
    music:"008（致詞）ONE MORE TIME", video:"主螢幕：主視覺 ／ 副螢幕：主視覺", prep:[["h","Mic*1"]]},
-  {id:"n9", s:"20:40", e:"22:00", t:"退場 ＆ 送客", lines:[
+  {id:"n9", s:"20:40", e:"22:00", open:true, t:"退場 ＆ 送客", lines:[
     "新人退場 → 於拍照區準備送客"],
    music:"送客音樂", video:"主螢幕：主視覺 ／ 副螢幕：主視覺", prep:[["h","送客籃＋喜糖"]]}
 ]}
@@ -620,7 +620,7 @@ const PEOPLE = [
   ["閔中強","女方放長炮"],
   ["黃蔚傑","女方拜轎（蘋果＋圓盤）"],
   ["傅芳美","男方親友（捧蘋果請新娘下車、接應）"],
-  ["男方收禮","劉允灯、李欣怡"],
+  ["男方收禮","劉允灴、李欣怡"],
   ["女方收禮","岳彣、黃玉芬"],
   ["發餅","Lucy"]
 ];
@@ -664,14 +664,14 @@ function renderPart(p){
   if (p.links) h += p.links.map(([t,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("");
   return `<div class="part">${h}</div>`;
 }
-const timeHtml = e => `<span class="time">${e.s}${e.e?`<i>–${e.e}</i>`:""}</span>`;
+const timeHtml = e => `<span class="time">${e.s}${e.open?`<i> 起</i>`:e.e?`<i>–${e.e}</i>`:""}</span>`;
 
 function renderEvent(e){
   if (e.gap) return `<div class="ev gap" id="ev-${e.id}" data-s="${e.s}" data-e="${e.e}" data-gap="1"><div class="card"><div class="gap-in"><b>${e.s}–${e.e}</b><span>⏸ ${esc(e.t)}（休息／空檔，請依現場狀況彈性運用）</span></div></div></div>`;
   const parts = e.parts || [e];
   const firstLine = (parts[0].lines && parts[0].lines[0]) || (parts[0].steps && parts[0].steps[0].t) || "";
   const body = parts.map(renderPart).join("");
-  return `<div class="ev" id="ev-${e.id}" data-s="${e.s}" data-e="${e.e}">
+  return `<div class="ev" id="ev-${e.id}" data-s="${e.s}" data-e="${e.e}"${e.open?" data-open=\"1\"":""}>
     <details class="card"><summary>${timeHtml(e)}<span class="ttl">${esc(e.t)}<span class="badge"></span></span><span class="sum">${esc(plain(firstLine))}</span></summary><div class="body">${body}</div></details></div>`;
 }
 
@@ -700,7 +700,7 @@ $("#kit0").innerHTML = `<div class="tl tl-plain"><div class="sec-h"><h2>出發�
 $("#kit0 .kit").style.marginLeft = "0";
 
 /* ---- 密碼保護：桌位名單、住家地址、電話以 AES-GCM 加密，輸入密碼後在這支手機上解密 ---- */
-const SECRET = {"v":"gpM5doYwi/J4r5Ph","s":"QYAgy8OMWqXYMG+6TSk12A==","c":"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","i":600000};
+const SECRET = {"v":"YaajXNc/Y6gf1tHP","s":"1ODxibXq0f6VlE6ZoeodqQ==","c":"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","i":600000};
 let unlocked = false;
 const b64d = x => Uint8Array.from(atob(x), c=>c.charCodeAt(0));
 const normPw = x => String(x).toLowerCase().replace(/[\s\-_]/g,"");
@@ -1020,7 +1020,7 @@ function getNow(){
 const dur = m => m>=60 ? Math.floor(m/60)+" 小時"+(m%60?" "+(m%60)+" 分":"") : m+" 分";
 
 const evEls = $$(".ev");
-const evInfo = evEls.map(el=>({el, s:toMin(el.dataset.s), e:toMin(el.dataset.e), gap:!!el.dataset.gap, id:el.id}));
+const evInfo = evEls.map(el=>({el, s:toMin(el.dataset.s), e:toMin(el.dataset.e), gap:!!el.dataset.gap, open:!!el.dataset.open, id:el.id}));
 const firstStart = Math.min(...evInfo.map(x=>x.s)), lastEnd = Math.max(...evInfo.map(x=>x.e));
 
 let mode = null;   // "focus" | "all" | null(自動：婚禮當天只展開目前區段，其他日子全部展開)
@@ -1042,7 +1042,7 @@ function compute(){
   return n;
 }
 function titleOf(x){ return $(".ttl",x.el) ? $(".ttl",x.el).childNodes[0].textContent : "空檔"; }
-function rangeOf(x){ return x.el.dataset.s+"–"+x.el.dataset.e; }
+function rangeOf(x){ return x.el.dataset.s+(x.open?" 起":"–"+x.el.dataset.e); }
 
 function renderBar(n){
   const pill=$("#pill"), t=$("#nowT"), nn=$("#nowN"), go=$("#go");
@@ -1059,7 +1059,7 @@ function renderBar(n){
     const p=cur[0]; pill.textContent = p.gap ? "空檔" : "現在"; if(p.gap) pill.classList.add("idle");
     const left = p.e-n.min;
     t.innerHTML = `<span class="nt">${esc(titleOf(p))}</span>`;
-    go.innerHTML = left<=90 ? `<b>${left}</b><small>分後<br>結束</small>` : "📍";
+    go.innerHTML = (left<=90 && !p.open) ? `<b>${left}</b><small>分後<br>結束</small>` : "📍";
     const others = cur.slice(1).filter(x=>!x.gap).map(x=>titleOf(x));
     const nextTxt = nxt ? `下一個 <b>${nxt.el.dataset.s} ${esc(titleOf(nxt))}</b>（${dur(nxt.s-n.min)}後）` : "這是最後一項";
     nn.innerHTML = (others.length?`同時進行：${esc(others.join("、"))}｜`:"") + nextTxt;
