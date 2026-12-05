@@ -46,18 +46,21 @@ button{font:inherit;cursor:pointer}
 /* ---------- NOW bar ---------- */
 .nowbar{position:sticky;top:0;z-index:60;background:rgba(255,253,249,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--gold);box-shadow:0 6px 18px rgba(60,30,20,.08)}
 .nowbtn{display:block;width:100%;text-align:left;border:0;background:transparent;padding:8px 0;color:inherit}
-.nowbtn .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;min-height:var(--bar-h)}
-.pill{grid-row:1/3;align-self:center;background:var(--brand);color:#fff;border-radius:10px;padding:6px 10px;font-weight:700;font-size:15px;text-align:center;line-height:1.25}
+.nowbtn .wrap{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:2px 10px;align-items:center;align-content:center;min-height:var(--bar-h)}
+.pill{grid-row:1;grid-column:1;align-self:center;justify-self:stretch;background:var(--brand);color:#fff;border-radius:9px;padding:2px 9px;font-weight:700;font-size:15px;text-align:center;line-height:1.3}
+.pill-h{grid-row:2;grid-column:1;align-self:center;text-align:center;font-size:13px;font-weight:700;color:var(--mute);line-height:1.4;white-space:nowrap}
+.pill-h:empty{display:none}
 .pill.idle{background:#9a8f84}
 .pill.rest{background:var(--ok)}
-.now-t{font-weight:800;font-size:19px;line-height:1.3;display:flex;align-items:baseline;gap:8px;min-width:0}
+.now-t{grid-row:1;grid-column:2;font-weight:800;font-size:19px;line-height:1.3;display:flex;align-items:baseline;gap:8px;min-width:0}
 .now-t .nt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .now-t small{flex:none;font-weight:600;color:var(--mute);font-size:14.5px;white-space:nowrap}
-.now-n{font-size:15px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now-t small.left{color:var(--brand);font-weight:800}
+.now-n{grid-row:2;grid-column:2;font-size:15px;line-height:1.4;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .now-n b{color:var(--ink)}
-.go{grid-row:1/3;grid-column:3;font-size:24px;text-align:center;line-height:1.1;min-width:40px}
-.go b{display:block;font-size:24px;color:var(--brand);font-variant-numeric:tabular-nums}
-.go small{font-size:13px;color:var(--mute);font-weight:700}
+.go{grid-row:1/3;grid-column:3;width:34px;height:34px;border-radius:50%;background:var(--brand-l);border:1px solid #e6cfc6;display:grid;place-items:center;color:var(--brand-d)}
+.go svg{width:16px;height:16px;margin-left:2px}
+.nowbtn:active .go{background:var(--brand);color:#fff}
 
 /* ---------- Sections ---------- */
 section{scroll-margin-top:calc(var(--bar-h) + 6px)}
@@ -203,6 +206,7 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 .ans .row .nm{flex:1;font-weight:800;font-size:20px;line-height:1.3;min-width:0;word-break:break-all}
 .ans .row .nm small{display:block;font-weight:600;color:var(--mute);font-size:13px}
 .ans .row .tb2{background:var(--brand-d);color:#fff;border-radius:10px;padding:2px 12px;font-weight:800;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ans .row .tb2 small{font-size:15px;font-weight:700;margin-left:3px;opacity:.95}
 .tb2.s-m{background:#4a82de}.tb2.s-f{background:#d94f4f}.tb2.s-main{background:#e07a1f}
 .tchips button.s-m{border-color:#9bbcf0}.tchips button.s-f{border-color:#eba0a0}.tchips button.s-main{border-color:#f5b27a}
 .tchips button.s-m[aria-pressed="true"]{background:#4a82de;border-color:#4a82de}
@@ -275,6 +279,68 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 .nav button.now-b span{background:var(--brand);width:42px;height:42px;border-radius:50%;display:grid;place-content:center;font-size:22px;margin-top:-18px;box-shadow:0 6px 14px rgba(var(--brand-rgb),.45);border:3px solid var(--card)}
 .nav button.now-b em{font-style:normal;color:var(--brand-d);margin-top:1px}
 
+/* ---------- 手機版（≤600px）：字級由 build.mjs 自動全部 -1px（__MOBILE_FONT__），下面只調間距與置頂列 ---------- */
+@media (max-width:600px){
+  body{font-size:17px}.hero::before{font-size:169px}.hero .kicker{font-size:13px}.hero h1{font-size:33px}.hero .names{font-size:21px}.hero .count{font-size:15px}.meta li{font-size:14.5px}.modebar{font-size:14px}.seg button{font-size:14px}.pill{font-size:14px}.pill-h{font-size:12px}.now-t{font-size:18px}.now-t small{font-size:13.5px}.now-n{font-size:14px}.sec-h h2{font-size:25px}.sec-h span{font-size:15px}.sub-h{font-size:16px}.time{font-size:20px}.time i{font-size:13px}.ttl{font-size:18px}.sum{font-size:14.5px}.badge{font-size:12.5px}.part-h{font-size:14px}.cars{font-size:16px}.flow{font-size:15px}ol.steps>li::before{font-size:14px}.chip{font-size:15px}.chip b{font-size:13.5px}.note{font-size:15.5px}.av{font-size:14.5px}.btn{font-size:15px}.gap .gap-in{font-size:15.5px}.done-banner{font-size:15px}.kit .k-t{font-size:17px}.kit .k-s{font-size:14px}.kit .k-n{font-size:14px}.chk em{font-size:14px}.clear{font-size:14px}.panel h3{font-size:18px}.st .r span{font-size:15px}.st .d{font-size:15.5px}.people{font-size:15.5px}details.fold>summary{font-size:18px}.grp i{font-size:14px}.searchbox input{font-size:18px}.searchbox .ico{font-size:19px}.qx{font-size:14px}.tchips button{font-size:17px}.tchips button.all{font-size:18px}.qinfo{font-size:15px}.ans .row .nm{font-size:19px}.ans .row .nm small{font-size:12px}.ans .row .tb2{font-size:19px}.ans .row .tb2 small{font-size:14px}.legend{font-size:13.5px}.tbl .tn{font-size:17px}.tbl .tn b{font-size:26px}.tbl .tag{font-size:13px}.tbl .cnt{font-size:14px}.tbl .pos{font-size:15px}.tbl.single li{font-size:20px}.tbl .tnote{font-size:13.5px}.pn button{font-size:16px}.lk-ico{font-size:31px}.lk-form input{font-size:19px}.lk-go{font-size:18px}.lk-rem{font-size:14.5px}.lk-err{font-size:15px}.lk-hint{font-size:15px}.foot{font-size:14px}.foot button{font-size:14px}.nav button{font-size:13.5px}.nav button span{font-size:22px}.nav button.now-b span{font-size:21px}
+  :root{--bar-h:60px;--nav-h:60px}
+  body{line-height:1.62}
+  .wrap{padding:0 11px}
+  .hero{padding:18px 0 16px;border-radius:0 0 18px 18px}
+  .hero h1{margin:3px 0 0}
+  .hero .count{margin-top:8px}
+  .meta{margin-top:10px;gap:5px}
+  .modebar{margin-top:12px}
+  .nowbtn{padding:4px 0}
+  .nowbtn .wrap{gap:0 8px}
+  .pill{padding:1px 8px}
+  .go{width:30px;height:30px}
+  .sec-h{margin:24px 0 4px}
+  .sub-h{margin:18px 0 2px 26px}
+  .ev{margin:7px 0}
+  summary{padding:9px 11px;gap:0 10px}
+  .body{padding:2px 11px 11px}
+  .part+.part{margin-top:9px;padding-top:7px}
+  .cars,.note{padding:5px 9px}
+  .flow,.chips,.note,.av,ul.lines,ol.steps,.cars{margin-top:6px}
+  ol.steps>li{padding:6px 0 6px 32px}
+  ol.steps>li::before{top:8px}
+  .btn{padding:4px 12px;margin-top:6px}
+  .gap .gap-in{padding:7px 11px}
+  .done-banner{margin:10px 0 4px 26px;padding:4px}
+  .kit{margin:9px 0 9px -26px}
+  .kit summary{padding:8px 11px}
+  .kit .kit-body{padding:2px 9px 9px}
+  .chk{padding:5px 2px;gap:8px}
+  .panel{padding:9px 11px;margin:9px 0}
+  .venue{padding:7px 0}
+  .st{padding:6px 0}
+  details.fold{margin:9px 0}
+  details.fold .fold-body{padding:2px 11px 9px}
+  .searchbox{padding:6px 0 4px}
+  .searchbox input{padding:9px 42px}
+  .tchips{gap:5px;margin:6px 0 9px}
+  .tchips button{height:42px}
+  .tchips button.all{height:44px}
+  .ans .row{padding:6px 10px}
+  .planbox{padding:6px 6px 8px;margin:4px 0 10px}
+  .tbls{gap:9px}
+  .tbl header{padding:6px 11px}
+  .tbl ul{padding:4px 11px 9px;gap:0 10px}
+  .tbl .tnote{padding:4px 11px 8px}
+  .pn button{height:44px}
+  .lockcard{padding:11px;margin:8px 0}
+  .foot{margin:22px 0 6px}
+  .nav button span{font-size:21px}
+  .nav button.now-b span{width:38px;height:38px;font-size:20px;margin-top:-14px}
+}
+
+/* ---------- 分頁：流程／桌位／資訊（螢幕上只顯示目前頁，列印時全部印出） ---------- */
+@media screen{
+  body[data-page="flow"] [data-pg]:not([data-pg="flow"]),
+  body[data-page="seat"] [data-pg]:not([data-pg="seat"]),
+  body[data-page="info"] [data-pg]:not([data-pg="info"]){display:none}
+}
+
 @media print{
   .nav,.nowbar,.modebar,.foot button,.btn{display:none!important}
   .hero{background:#fff;color:#000;border:2px solid var(--brand)}
@@ -296,7 +362,7 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" data-pg="flow">
   <div class="wrap">
     <div class="kicker">WEDDING TIMELINE</div>
     <h1>婚禮流程表</h1>
@@ -325,19 +391,20 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
     <div class="wrap">
       <div class="pill" id="pill">現在</div>
       <div class="now-t" id="nowT">載入中…</div>
-      <div class="go" id="go" aria-hidden="true">📍</div>
+      <div class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></div>
       <div class="now-n" id="nowN"></div>
+      <div class="pill-h" id="pillH">點此前往</div>
     </div>
   </button>
 </div>
 
 <main class="wrap">
-  <section id="s-kit0"><div id="kit0"></div></section>
-  <section id="s-am"></section>
-  <section id="s-pm"></section>
-  <section id="s-night"></section>
-  <section id="s-seat"></section>
-  <section id="s-info"></section>
+  <section id="s-kit0" data-pg="flow"><div id="kit0"></div></section>
+  <section id="s-am" data-pg="flow"></section>
+  <section id="s-pm" data-pg="flow"></section>
+  <section id="s-night" data-pg="flow"></section>
+  <section id="s-seat" data-pg="seat"></section>
+  <section id="s-info" data-pg="info"></section>
 
   <div class="foot">
     資料來源：婚禮流程表 V8（12.12 全）<br>
@@ -550,7 +617,7 @@ const SECTIONS = [
           "便當 **17:00 送到**，伴郎江景宸確認 15 份＋發送"]},
   {id:"n3", s:"17:00", e:"18:00", t:"迎賓", lines:[
     "收禮、發餅方式：**分開收禮、女方發餅**",
-    "男方收禮、招待人員：**劉允灴、李心怡**",
+    "男方收禮、招待人員：**劉允灴、李欣怡**",
     "女方收禮、招待人員：**岳彣、黃玉芬**",
     "發餅人員：**Lucy**",
     "工作人員便當（已向萊特薇庭訂購）：**15 份**（Luna、助理、新秘、助理、平面*2、動態*2、花藝*7）"],
@@ -621,7 +688,7 @@ const PEOPLE = [
   ["閔中強","女方放長炮"],
   ["黃蔚傑","女方拜轎（蘋果＋圓盤）"],
   ["傅芳美","男方親友（捧蘋果請新娘下車、接應）"],
-  ["男方收禮","劉允灴、李心怡"],
+  ["男方收禮","劉允灴、李欣怡"],
   ["女方收禮","岳彣、黃玉芬"],
   ["發餅","Lucy"]
 ];
@@ -701,7 +768,7 @@ $("#kit0").innerHTML = `<div class="tl tl-plain"><div class="sec-h"><h2>出發�
 $("#kit0 .kit").style.marginLeft = "0";
 
 /* ---- 密碼保護：桌位名單、住家地址、電話以 AES-GCM 加密，輸入密碼後在這支手機上解密 ---- */
-const SECRET = {"v":"feHkEovB8Jy4lR8U","s":"tqviHqjEu4U89DsWJBX5zg==","c":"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","i":600000};
+const SECRET = {"v":"9FrwNPxTRONtGxOZ","s":"T+Jt/QhG1E+q1FTPaLojuA==","c":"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","i":600000};
 let unlocked = false;
 const b64d = x => Uint8Array.from(atob(x), c=>c.charCodeAt(0));
 const normPw = x => String(x).toLowerCase().replace(/[\s\-_]/g,"");
@@ -931,7 +998,7 @@ function renderSeats(){
   useHits.sort((a,b)=>a.tr-b.tr || a.t-b.t);
   const approx = !strong.length;
   info.innerHTML = `找到 <b>${useHits.length}</b> 位${approx?"（字相同但順序不同，僅供參考）":""}${useHits.length>30?"，下方只列前 30 位的桌號":""}`;
-  const rows = useHits.slice(0,30).map(h=>`<button class="row ${h.tr>1?"sim":""}" data-jump="${h.t}"><span class="nm">${esc(h.nm)}${h.k?" "+MARK[h.k]:""}${h.tr>1?"<small>相近結果</small>":""}</span><span class="tb2 s-${sideOf(h.t)}">第 ${pad2(h.t)} 桌</span></button>`).join("");
+  const rows = useHits.slice(0,30).map(h=>`<button class="row ${h.tr>1?"sim":""}" data-jump="${h.t}"><span class="nm">${esc(h.nm)}${h.k?" "+MARK[h.k]:""}${h.tr>1?"<small>相近結果</small>":""}</span><span class="tb2 s-${sideOf(h.t)}">第 ${pad2(h.t)} 桌${SEAT_POS[h.t]?`<small>(${SEAT_POS[h.t]})</small>`:""}</span></button>`).join("");
   const re = kw ? null : new RegExp(Array.from(raw.replace(/\s+/g,"")).map(reEsc).join("\\s*"),"i");
   const byT = new Map();
   useHits.forEach(h=>{ if(!byT.has(h.t)) byT.set(h.t,{min:h.tr,set:new Set()}); const o=byT.get(h.t); o.min=Math.min(o.min,h.tr); o.set.add(h.nm); });
@@ -1061,21 +1128,20 @@ function titleOf(x){ return $(".ttl",x.el) ? $(".ttl",x.el).childNodes[0].textCo
 function rangeOf(x){ return x.el.dataset.s+(x.open?" 起":"–"+x.el.dataset.e); }
 
 function renderBar(n){
-  const pill=$("#pill"), t=$("#nowT"), nn=$("#nowN"), go=$("#go");
-  pill.className="pill"; go.textContent="📍";
+  const pill=$("#pill"), t=$("#nowT"), nn=$("#nowN"), ph=$("#pillH");
+  pill.className="pill"; ph.textContent="點此前往";
   $("#count").textContent = n.phase==="before" ? (n.days===0?"就是今天！":"距離婚禮還有 "+n.days+" 天") : n.phase==="after" ? "婚禮圓滿完成 💍" : (n.fake?"預覽模式 ⏱ "+String(Math.floor(n.min/60)).padStart(2,"0")+":"+String(n.min%60).padStart(2,"0"):"就是今天！");
   if (n.phase==="before"){
     pill.textContent="尚未開始"; pill.classList.add("idle");
     t.innerHTML = nxt ? `<span class="nt">第一項</span><small>${nxt.el.dataset.s} ${esc(titleOf(nxt))}</small>` : "";
-    nn.innerHTML = `婚禮日 <b>2026/12/12</b>${n.days>0?`（還有 ${n.days} 天）`:""}　點此跳到第一項`;
+    nn.innerHTML = `婚禮日 <b>2026/12/12</b>${n.days>0?`（還有 ${n.days} 天）`:""}`;
   } else if (n.phase==="after"){
     pill.textContent="已結束"; pill.classList.add("rest");
-    t.textContent="婚禮流程已全部結束"; nn.textContent="恭喜新人！";
+    t.textContent="婚禮流程已全部結束"; nn.textContent="恭喜新人！"; ph.textContent="";
   } else if (cur.length){
     const p=cur[0]; pill.textContent = p.gap ? "空檔" : "現在"; if(p.gap) pill.classList.add("idle");
     const left = p.e-n.min;
-    t.innerHTML = `<span class="nt">${esc(titleOf(p))}</span>`;
-    go.innerHTML = (left<=90 && !p.open) ? `<b>${left}</b><small>分後<br>結束</small>` : "📍";
+    t.innerHTML = `<span class="nt">${esc(titleOf(p))}</span>` + ((left<=90 && !p.open) ? `<small class="left">${left} 分後結束</small>` : "");
     const others = cur.slice(1).filter(x=>!x.gap).map(x=>titleOf(x));
     const nextTxt = nxt ? `下一個 <b>${nxt.el.dataset.s} ${esc(titleOf(nxt))}</b>（${dur(nxt.s-n.min)}後）` : "這是最後一項";
     nn.innerHTML = (others.length?`同時進行：${esc(others.join("、"))}｜`:"") + nextTxt;
@@ -1106,14 +1172,40 @@ function applyMode(force){
 }
 function tick(){ const n=compute(); renderBar(n); applyMode(false); }
 
+/* ---- 分頁切換（#seat、#info；沒有 hash 就是流程頁）。每頁記住自己的捲動位置，手機返回鍵可回上一頁 ---- */
+const PAGES = ["flow","seat","info"], pageY = {};
+const navBtns = $$("[data-go]");
+let page = null;
+function pageFromHash(){ const h = location.hash.slice(1); return PAGES.includes(h) ? h : "flow"; }
+function showPage(p, restore){
+  if (p===page) return;
+  if (page) pageY[page] = window.scrollY;
+  page = p; document.body.dataset.page = p;
+  if (p!=="flow") navBtns.forEach(b=>b.classList.toggle("on", b.dataset.go==="s-"+p));
+  if (restore) window.scrollTo({top: pageY[p] || 0, behavior:"instant"});
+}
+function goPage(p){
+  if (p===page) return;
+  history.pushState(null, "", p==="flow" ? location.pathname + location.search : "#"+p);
+  showPage(p, true);
+}
+if ("scrollRestoration" in history) history.scrollRestoration = "manual"; // 捲動位置由 showPage 自己管
+window.addEventListener("popstate", ()=>showPage(pageFromHash(), true));
+
 function jumpNow(){
+  const switched = page!=="flow"; goPage("flow");
   const t = (cur.find(x=>!x.gap) || cur[0] || nxt || evInfo[evInfo.length-1]);
   const d = $("details",t.el); if (d) d.open = true;
-  t.el.scrollIntoView({behavior:"smooth", block:"start"});
+  t.el.scrollIntoView({behavior: switched ? "instant" : "smooth", block:"start"});
 }
 $("#nowbtn").addEventListener("click", jumpNow);
 $('[data-act="now"]').addEventListener("click", jumpNow);
-$$("[data-go]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:"smooth",block:"start"})));
+navBtns.forEach(b=>b.addEventListener("click",()=>{
+  const el = document.getElementById(b.dataset.go), p = el.dataset.pg;
+  if (p!=="flow"){ if (p===page) window.scrollTo({top:0,behavior:"smooth"}); else goPage(p); return; }
+  const switched = page!=="flow"; goPage("flow");
+  el.scrollIntoView({behavior: switched ? "instant" : "smooth", block:"start"});
+}));
 $("#mFocus").addEventListener("click",()=>{ mode="focus"; applyMode(true); });
 $("#mAll").addEventListener("click",()=>{ mode="all"; applyMode(true); });
 
@@ -1124,14 +1216,14 @@ $("#pvOff").addEventListener("click",()=>{ override=null; lastKey=""; tick(); wi
 if (override){ $("#pv").classList.add("on"); $("#pvTime").value = override.padStart(5,"0"); }
 
 /* 底部導覽跟著捲動標示 */
-const navBtns = $$("[data-go]");
 const io = new IntersectionObserver(es=>{
-  es.forEach(e=>{ if(e.isIntersecting){ navBtns.forEach(b=>b.classList.toggle("on", b.dataset.go===e.target.id)); } });
+  es.forEach(e=>{ if(e.isIntersecting && page==="flow"){ navBtns.forEach(b=>b.classList.toggle("on", b.dataset.go===e.target.id)); } });
 },{rootMargin:"-35% 0px -60% 0px"});
-["s-am","s-pm","s-night","s-seat","s-info"].forEach(id=>io.observe(document.getElementById(id)));
+["s-am","s-pm","s-night"].forEach(id=>io.observe(document.getElementById(id)));
 
 tick();
-if (getNow().phase==="day"){ setTimeout(jumpNow, 350); }
+showPage(pageFromHash(), false);
+if (page==="flow" && getNow().phase==="day"){ setTimeout(jumpNow, 350); }
 setInterval(tick, 20000);
 $("#relockBtn").addEventListener("click",()=>{ store.del("wd:pw"); location.reload(); });
 (async()=>{ const pw = store.get("wd:pw"); if (!pw) return; try{ applySecret(await decryptSecret(pw)); }catch(_){ store.del("wd:pw"); } })();
