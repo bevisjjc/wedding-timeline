@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "婚禮流程｜傳翰 & 岳彤",
+  "short_name": "婚禮流程",
+  "lang": "zh-Hant",
+  "description": "2026.12.12 婚禮當天流程、桌位與資訊",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf8f2",
+  "theme_color": "#f3ead7",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

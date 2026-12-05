@@ -6,6 +6,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f3ead7">
 <title>婚禮流程｜傅傳翰 &amp; 岳彤｜2026.12.12</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="婚禮流程">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -296,6 +302,21 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 .lk-err{color:var(--red);font-size:16px;min-height:1.3em;margin-top:4px;font-weight:700}
 .lk-hint{color:var(--mute);font-size:16px}
 .venue .lockcard{margin:0}
+/* ---------- 主畫面 App（PWA） ---------- */
+.upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);z-index:60;display:none;align-items:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:9px 18px;font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
+.upd.on{display:flex}
+.upd b{color:var(--acc-l,#f6e7bd)}
+.appcard p{margin:4px 0;font-size:16px}
+.appcard ol{margin:4px 0 4px 1.3em;padding:0;font-size:16px}
+.appcard .xfer{display:none;gap:6px;margin-top:8px}
+.appcard .xfer.on{display:flex}
+.appcard .xfer input{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+.appcard .msg{font-size:15px;color:var(--ok);font-weight:700;min-height:1em}
+.welcome{background:var(--gold-l);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:12px 0}
+.welcome b{display:block;margin-bottom:2px}
+.welcome p{margin:4px 0;font-size:16px}
+.offline-tag{display:none;margin-left:6px;font-size:13px;background:#fff3cd;color:#7a5a00;border-radius:99px;padding:0 8px;vertical-align:middle}
+.offline .offline-tag{display:inline-block}
 .foot{margin:28px 0 8px;color:var(--mute);font-size:15px;text-align:center}
 .foot button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;color:var(--mute);font-size:15px}
 .preview{margin-top:8px;display:none}
@@ -315,7 +336,7 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 
 /* ---------- 手機版（≤600px）：字級由 build.mjs 自動全部 -1px（__MOBILE_FONT__），下面只調間距與置頂列 ---------- */
 @media (max-width:600px){
-  body{font-size:17px}.hero::before{font-size:169px}.hero .kicker{font-size:13px}.hero h1{font-size:33px}.hero .names{font-size:21px}.hero .count{font-size:15px}.meta li{font-size:14.5px}.modebar{font-size:14px}.seg button{font-size:14px}.pill{font-size:14px}.pill-h{font-size:12px}.now-t{font-size:18px}.now-t small{font-size:13.5px}.now-n{font-size:14px}.sec-h h2{font-size:25px}.sec-h span{font-size:15px}.sub-h{font-size:16px}.time{font-size:20px}.time i{font-size:13px}.ttl{font-size:18px}.sum{font-size:14.5px}.badge{font-size:12.5px}.part-h{font-size:14px}.cars{font-size:16px}.flow{font-size:15px}ol.steps>li::before{font-size:14px}.chip{font-size:15px}.chip b{font-size:13.5px}.note{font-size:15.5px}.av{font-size:14.5px}.btn{font-size:15px}.gap .gap-in{font-size:15.5px}.done-banner{font-size:15px}.kit .k-t{font-size:17px}.kit .k-s{font-size:14px}.kit .k-n{font-size:14px}.chk em{font-size:14px}.clear{font-size:14px}.panel h3{font-size:18px}.st .r span{font-size:15px}.st .d{font-size:15.5px}.people{font-size:15.5px}details.fold>summary{font-size:18px}.grp i{font-size:14px}.searchbox input{font-size:18px}.searchbox .ico{font-size:19px}.qx{font-size:14px}.tchips button{font-size:17px}.tchips button.all{font-size:18px}.qinfo{font-size:15px}.ans .row .nm{font-size:19px}.ans .row .nm small{font-size:12px}.ans .row .tb2{font-size:19px}.ans .row .tb2 small{font-size:14px}.ac-nm{font-size:21px}.ac-nm small{font-size:12px}.ac-me{font-size:14px}.ac-tb{font-size:16px}.ac-tb b{font-size:29px}.ac-tb span{font-size:14px}.ac-pos{font-size:13px}.ac-need{font-size:14px}.legend{font-size:13.5px}.tbl .tn{font-size:17px}.tbl .tn b{font-size:26px}.tbl .tag{font-size:13px}.tbl .cnt{font-size:14px}.tbl .pos{font-size:15px}.tbl.single li{font-size:20px}.tbl .tnote{font-size:14.5px}.pn button{font-size:16px}.lk-ico{font-size:31px}.lk-form input{font-size:19px}.lk-go{font-size:18px}.lk-rem{font-size:14.5px}.lk-err{font-size:15px}.lk-hint{font-size:15px}.foot{font-size:14px}.foot button{font-size:14px}.nav button{font-size:13.5px}.nav button span{font-size:22px}.nav button.now-b span{font-size:21px}
+  body{font-size:17px}.hero::before{font-size:169px}.hero .kicker{font-size:13px}.hero h1{font-size:33px}.hero .names{font-size:21px}.hero .count{font-size:15px}.meta li{font-size:14.5px}.modebar{font-size:14px}.seg button{font-size:14px}.pill{font-size:14px}.pill-h{font-size:12px}.now-t{font-size:18px}.now-t small{font-size:13.5px}.now-n{font-size:14px}.sec-h h2{font-size:25px}.sec-h span{font-size:15px}.sub-h{font-size:16px}.time{font-size:20px}.time i{font-size:13px}.ttl{font-size:18px}.sum{font-size:14.5px}.badge{font-size:12.5px}.part-h{font-size:14px}.cars{font-size:16px}.flow{font-size:15px}ol.steps>li::before{font-size:14px}.chip{font-size:15px}.chip b{font-size:13.5px}.note{font-size:15.5px}.av{font-size:14.5px}.btn{font-size:15px}.gap .gap-in{font-size:15.5px}.done-banner{font-size:15px}.kit .k-t{font-size:17px}.kit .k-s{font-size:14px}.kit .k-n{font-size:14px}.chk em{font-size:14px}.clear{font-size:14px}.panel h3{font-size:18px}.st .r span{font-size:15px}.st .d{font-size:15.5px}.people{font-size:15.5px}details.fold>summary{font-size:18px}.grp i{font-size:14px}.searchbox input{font-size:18px}.searchbox .ico{font-size:19px}.qx{font-size:14px}.tchips button{font-size:17px}.tchips button.all{font-size:18px}.qinfo{font-size:15px}.ans .row .nm{font-size:19px}.ans .row .nm small{font-size:12px}.ans .row .tb2{font-size:19px}.ans .row .tb2 small{font-size:14px}.ac-nm{font-size:21px}.ac-nm small{font-size:12px}.ac-me{font-size:14px}.ac-tb{font-size:16px}.ac-tb b{font-size:29px}.ac-tb span{font-size:14px}.ac-pos{font-size:13px}.ac-need{font-size:14px}.legend{font-size:13.5px}.tbl .tn{font-size:17px}.tbl .tn b{font-size:26px}.tbl .tag{font-size:13px}.tbl .cnt{font-size:14px}.tbl .pos{font-size:15px}.tbl.single li{font-size:20px}.tbl .tnote{font-size:14.5px}.pn button{font-size:16px}.lk-ico{font-size:31px}.lk-form input{font-size:19px}.lk-go{font-size:18px}.lk-rem{font-size:14.5px}.lk-err{font-size:15px}.lk-hint{font-size:15px}.upd{font-size:15px}.appcard p{font-size:15px}.appcard ol{font-size:15px}.appcard .xfer input{font-size:15px}.appcard .msg{font-size:14px}.welcome p{font-size:15px}.offline-tag{font-size:12px}.foot{font-size:14px}.foot button{font-size:14px}.nav button{font-size:13.5px}.nav button span{font-size:22px}.nav button.now-b span{font-size:21px}
   :root{--bar-h:60px;--nav-h:60px}
   body{line-height:1.62}
   .wrap{padding:0 11px}
@@ -377,7 +398,7 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 }
 
 @media print{
-  .nav,.nowbar,.modebar,.foot button,.btn{display:none!important}
+  .nav,.nowbar,.modebar,.foot button,.btn,.upd,.appcard,.welcome{display:none!important}
   .hero{background:#fff;color:#000;border:2px solid var(--brand)}
   .hero::before,.hero::after{display:none}
   .hero .meta li{background:#fff7ee;color:#000}
@@ -434,6 +455,7 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 </div>
 
 <main class="wrap">
+  <div id="welcome"></div>
   <section id="s-kit0" data-pg="flow"><div id="kit0"></div></section>
   <section id="s-am" data-pg="flow"></section>
   <section id="s-pm" data-pg="flow"></section>
@@ -443,7 +465,7 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 
   <div class="foot">
     資料來源：婚禮流程表 V8（12.12 全）<br>
-    勾選狀態只存在你這支手機的瀏覽器裡
+    勾選狀態只存在你這支手機的瀏覽器裡<span class="offline-tag">離線中・顯示上次存下的版本</span>
     <div style="margin-top:8px">
       <button id="pvBtn" type="button">⏱ 預覽某個時間點</button>
       <button id="resetBtn" type="button">清除所有勾選</button>
@@ -457,6 +479,8 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
     </div>
   </div>
 </main>
+
+<button class="upd" id="updBtn" type="button">🔄 流程表有更新<b>點此重新載入</b></button>
 
 <nav class="nav" aria-label="區段導覽">
   <div class="wrap">
@@ -803,7 +827,7 @@ $("#kit0").innerHTML = `<div class="tl tl-plain"><div class="sec-h"><h2>出發�
 $("#kit0 .kit").style.marginLeft = "0";
 
 /* ---- 密碼保護：桌位名單、住家地址、電話以 AES-GCM 加密，輸入密碼後在這支手機上解密 ---- */
-const SECRET = {"v":"sppOih2LVLyokLNh","s":"xKSXkEyqGewf9Q1vGiyaXQ==","c":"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","i":600000};
+const SECRET = {"v":"VijTmKKiVyATyx0b","s":"tqoRcnf6Oo4DVj204qx/MA==","c":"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","i":600000};
 let unlocked = false;
 const b64d = x => Uint8Array.from(atob(x), c=>c.charCodeAt(0));
 const normPw = x => String(x).toLowerCase().replace(/[\s\-_]/g,"");
@@ -867,6 +891,7 @@ $("#s-info").innerHTML = `
     ${GEAR.map(([g,list],gi)=>`<div class="grp">${esc(g)}<i data-gcount="${gi}"></i></div><div class="grid2">${list.map((x,i)=>`<label class="chk"><input type="checkbox" data-key="gear:${gi}:${i}" data-g="${gi}"><span><b>${esc(x)}</b></span></label>`).join("")}</div>`).join("")}
     </div></details>`;
 renderVenues(); renderStaff();
+$("#s-info").insertAdjacentHTML("beforeend", `<div class="panel appcard" id="appCard"></div>`);
 $("#s-seat").innerHTML = lockSection();
 
 /* =====================================================================
@@ -1324,6 +1349,119 @@ setInterval(tick, 20000);
 $("#relockBtn").addEventListener("click",()=>{ store.del("wd:pw"); location.reload(); });
 (async()=>{ const pw = store.get("wd:pw"); if (!pw) return; try{ applySecret(await decryptSecret(pw)); }catch(_){ store.del("wd:pw"); } })();
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) tick(); });
+
+/* =====================================================================
+   主畫面 App（PWA）：離線可看、有新版時提示、iPhone 主畫面版資料轉移
+   ===================================================================== */
+const BUILD = "202612050340-jy1f";
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+const isStandalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let swReg = null, installEvt = null;
+
+if ("serviceWorker" in navigator && location.protocol !== "file:"){
+  navigator.serviceWorker.register("sw.js").then(r=>{ swReg = r; }).catch(()=>{});
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+}
+
+/* 有新版：比對伺服器上的 version.json 和這一頁的版本號 */
+let lastCheck = 0;
+async function checkUpdate(){
+  if (location.protocol === "file:" || Date.now() - lastCheck < 60000) return;
+  lastCheck = Date.now();
+  try{
+    const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"});
+    document.documentElement.classList.remove("offline");
+    if (!r.ok) return;
+    const v = (await r.json()).v;
+    if (v && v !== BUILD){ $("#updBtn").classList.add("on"); if (swReg) swReg.update().catch(()=>{}); }
+  }catch(_){ document.documentElement.classList.add("offline"); }
+}
+$("#updBtn").addEventListener("click",()=>{ $("#updBtn").textContent = "載入中…"; location.reload(); });
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) checkUpdate(); });
+addEventListener("online", ()=>{ lastCheck = 0; checkUpdate(); });
+addEventListener("offline", ()=>document.documentElement.classList.add("offline"));
+if (!navigator.onLine) document.documentElement.classList.add("offline");
+setInterval(()=>{ if(!document.hidden) checkUpdate(); }, 5*60000);
+setTimeout(checkUpdate, 3000);
+
+/* 進度轉移（iPhone 主畫面版和 Safari 的資料是分開的）：密碼＋所有勾選 → 一段文字 */
+function progressKeys(){ const out=[]; try{ for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if (k && k.startsWith("wd:") && k!=="wd:pw" && !k.startsWith("wd:_") && store.get(k)==="1") out.push(k.slice(3)); } }catch(_){} return out; }
+function exportCode(){
+  const d = {k: progressKeys()}; const pw = store.get("wd:pw"); if (pw) d.p = pw;
+  return "WD1." + btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+}
+function importCode(txt){
+  const m = String(txt||"").match(/WD1\.([A-Za-z0-9+/=]+)/); if (!m) throw new Error("bad");
+  const d = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+  (d.k||[]).forEach(k=>{ if (/^(kit|gear):/.test(k)) store.set("wd:"+k, "1"); });
+  if (d.p) store.set("wd:pw", d.p);
+  return (d.k||[]).length;
+}
+const hasLocalData = () => !!store.get("wd:pw") || progressKeys().length > 0;
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch(_){}
+  const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;opacity:0;top:0";
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+  let ok = false; try{ ok = document.execCommand("copy"); }catch(_){} ta.remove(); return ok;
+}
+function xferBox(){
+  return `<div class="xfer"><input type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="在這裡長按「貼上」" aria-label="進度代碼"><button class="btn" type="button" data-x="apply" style="margin:0">帶入</button></div>`;
+}
+async function doPaste(root){
+  const msg = $(".msg", root);
+  let t = "";
+  try{ t = await navigator.clipboard.readText(); }catch(_){}
+  if (!/WD1\./.test(t)){ $(".xfer", root).classList.add("on"); $(".xfer input", root).focus(); msg.textContent = ""; return; }
+  applyImport(t, msg);
+}
+function applyImport(t, msg){
+  try{ const n = importCode(t); msg.textContent = `✅ 已帶入 ${n} 個勾選，重新載入中…`; setTimeout(()=>location.reload(), 700); }
+  catch(_){ msg.style.color = "var(--red)"; msg.textContent = "代碼不正確，請回 Safari 重新按「複製進度」"; }
+}
+document.addEventListener("click", async e=>{
+  const b = e.target.closest && e.target.closest("[data-x]"); if (!b) return;
+  const root = b.closest(".appcard,.welcome"), msg = root && $(".msg", root);
+  const x = b.dataset.x;
+  if (x==="install" && installEvt){ installEvt.prompt(); const c = await installEvt.userChoice.catch(()=>null); installEvt = null; renderAppCard(c && c.outcome==="accepted"); }
+  else if (x==="copy"){ const ok = await copyText(exportCode()); msg.style.color=""; msg.textContent = ok ? "✅ 已複製。打開主畫面的「婚禮流程」，到資訊頁按「貼上進度」" : "複製失敗，請再試一次"; }
+  else if (x==="paste"){ doPaste(root); }
+  else if (x==="apply"){ applyImport($(".xfer input", root).value, msg); }
+  else if (x==="dismiss"){ store.set("wd:_welcomed","1"); $("#welcome").innerHTML = ""; }
+});
+
+function renderAppCard(justInstalled){
+  let h = "<h3>📲 加到手機主畫面</h3>";
+  if (isStandalone){
+    h += `<p>✅ 你正在使用主畫面版。沒有網路時也能打開，會顯示上次有網路時存下的流程。</p>`;
+    if (isIOS) h += `<p>如果之前在 Safari 輸入過密碼或勾選過清單，可以把進度帶過來：先在 Safari 打開這頁的「資訊」按「複製進度」，再回到這裡按「貼上進度」。</p>
+      <button class="btn ghost" type="button" data-x="paste">📋 貼上進度</button>${xferBox()}`;
+  } else if (justInstalled){
+    h += `<p>✅ 已安裝！之後從主畫面的「婚禮流程」打開即可，勾選和密碼會沿用。</p>`;
+  } else if (isIOS){
+    h += `<p>加到主畫面後像 App 一樣一鍵打開，<b>會場收訊不好也能看</b>。</p>
+      <ol><li>用 <b>Safari</b> 打開這頁</li><li>點下方的「分享」按鈕 <b>⬆︎</b></li><li>選「<b>加入主畫面</b>」</li></ol>
+      <p style="color:var(--mute)">iPhone 的主畫面版和 Safari 資料是分開的：加入後第一次打開需要再輸入一次密碼。若你已經在這裡勾選了清單，先按下面的「複製進度」，到主畫面版的資訊頁按「貼上進度」就能帶過去。</p>
+      <button class="btn ghost" type="button" data-x="copy">📋 複製進度</button>`;
+  } else if (installEvt){
+    h += `<p>安裝後像 App 一樣一鍵打開，<b>會場收訊不好也能看</b>，勾選和密碼會沿用。</p>
+      <button class="btn" type="button" data-x="install">📲 安裝到這支手機</button>`;
+  } else {
+    h += `<p>加到主畫面後像 App 一樣一鍵打開，<b>會場收訊不好也能看</b>。</p>
+      <p>Android（Chrome）：點右上角 <b>⋮</b> →「<b>加到主畫面</b>」或「<b>安裝應用程式</b>」。<br>iPhone：用 Safari 打開，點「分享」→「<b>加入主畫面</b>」。</p>`;
+  }
+  h += `<div class="msg" role="status"></div>`;
+  $("#appCard").innerHTML = h;
+}
+addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); installEvt = e; renderAppCard(); });
+addEventListener("appinstalled", ()=>{ installEvt = null; renderAppCard(true); });
+renderAppCard();
+
+/* iPhone 主畫面版第一次打開、還沒有任何資料：提示可以從 Safari 帶入進度 */
+if (isStandalone && isIOS && !hasLocalData() && !store.get("wd:_welcomed")){
+  $("#welcome").innerHTML = `<div class="welcome"><b>👋 歡迎使用主畫面版</b>
+    <p>iPhone 的主畫面版和 Safari 資料分開。若你在 Safari 已輸入密碼或勾選過清單：回 Safari 打開這頁的「資訊」按「複製進度」，再回來按下面的「貼上進度」。沒有的話直接關掉這個提示即可。</p>
+    <button class="btn" type="button" data-x="paste">📋 貼上進度</button><button class="btn ghost" type="button" data-x="dismiss">不用了</button>${xferBox()}<div class="msg" role="status"></div></div>`;
+}
 </script>
 </body>
 </html>
