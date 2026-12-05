@@ -190,6 +190,7 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 .searchbox{position:sticky;top:var(--bar-h);z-index:40;background:var(--bg);padding:8px 0 6px}
 .searchbox .inp{position:relative}
 .searchbox input{width:100%;font:inherit;font-size:19px;padding:12px 46px 12px 46px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);outline:none;-webkit-appearance:none;appearance:none}
+.searchbox input::-webkit-search-cancel-button,.searchbox input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .searchbox input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(var(--brand-rgb),.15)}
 .searchbox .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px;pointer-events:none}
 .qx{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#ece3d6;color:var(--ink);border-radius:50%;width:32px;height:32px;font-size:15px;display:none}
@@ -207,7 +208,39 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 .ans .row .nm small{display:block;font-weight:600;color:var(--mute);font-size:13px}
 .ans .row .tb2{background:var(--brand-d);color:#fff;border-radius:10px;padding:2px 12px;font-weight:800;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ans .row .tb2 small{font-size:15px;font-weight:700;margin-left:3px;opacity:.95}
+.ans .row .nm small.nd2{color:var(--ink);font-weight:700}
 .tb2.s-m{background:#4a82de}.tb2.s-f{background:#d94f4f}.tb2.s-main{background:#e07a1f}
+/* 查詢結果卡：查詢人＋個人需求／桌號＋位置／本桌需求／迷你座位圖，一張卡看完 */
+.ac{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:14px;padding:12px 10px 12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.ac:focus-visible{box-shadow:0 0 0 4px rgba(var(--brand-rgb),.25)}
+.ac.s-m{border-left-color:#4a82de}.ac.s-f{border-left-color:#d94f4f}.ac.s-main{border-left-color:#e07a1f}
+.ac.sim{border-style:dashed}
+.ac-txt{flex:1;min-width:0}
+.ac-nm{font-weight:800;font-size:22px;line-height:1.3;word-break:break-all}
+.ac-nm small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.ac-me{font-size:15px;font-weight:700;color:var(--ok);margin-left:6px;white-space:nowrap}
+.ac-me.k-b,.ac-me.k-s{color:#a86a00}
+.ac-tb{margin-top:4px;font-size:17px;font-weight:700;line-height:1.3;white-space:nowrap}
+.ac-tb b{font:700 30px/1 var(--serif);font-variant-numeric:tabular-nums;margin:0 3px;color:var(--brand-d)}
+.ac.s-m .ac-tb b{color:#3a6fc6}.ac.s-f .ac-tb b{color:#c43f3f}.ac.s-main .ac-tb b{color:#c8650f}
+.ac-tb span{color:var(--mute);font-size:15px;margin-left:4px}
+.ac-pos{margin-top:2px;font-size:14px;color:var(--mute);line-height:1.4}
+.ac-need{margin-top:8px;padding-top:7px;border-top:1px dotted var(--line);font-size:15px;line-height:1.5}
+.ac-need .nd{white-space:nowrap;margin-right:10px}
+.ac-need .cnt{color:var(--mute);margin-right:10px;white-space:nowrap}
+.ac-map{flex:none;width:38%;max-width:160px}
+.mini{display:block;width:100%;height:auto}
+.seatgrid.searching .tchips{display:none}
+@media (max-width:979px){.seatgrid.searching>.planbox{display:none}}
+/* 桌機：左邊座位圖固定，右邊搜尋與名單 */
+@media (min-width:980px){
+  body[data-page="seat"] main.wrap{max-width:1240px}
+  .seatgrid{display:grid;grid-template-columns:minmax(380px,42%) 1fr;grid-template-rows:repeat(5,auto) 1fr;column-gap:24px;align-items:start}
+  .seatgrid>*{grid-column:2;min-width:0}
+  .seatgrid>.planbox{grid-column:1;grid-row:1/span 6;position:sticky;top:calc(var(--bar-h) + 12px);margin:8px 0 0}
+  .seatgrid #plan{height:calc(100vh - var(--bar-h) - var(--nav-h) - 100px);min-height:420px;width:auto;max-width:100%;margin:0 auto}
+  .ac-map{display:none}
+}
 .tchips button.s-m{border-color:#9bbcf0}.tchips button.s-f{border-color:#eba0a0}.tchips button.s-main{border-color:#f5b27a}
 .tchips button.s-m[aria-pressed="true"]{background:#4a82de;border-color:#4a82de}
 .tchips button.s-f[aria-pressed="true"]{background:#d94f4f;border-color:#d94f4f}
@@ -240,7 +273,7 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 .tbl li.k-v{background:#d3ecc9;border-radius:6px}
 .tbl li.hit.k-b,.tbl li.hit.k-s,.tbl li.hit.k-v{outline:2px solid #ffd54a}
 .tbl .mk{font-size:.85em;flex:none}
-.tbl .tnote{padding:6px 14px 10px;font-size:14.5px;color:var(--mute);border-top:1px dotted var(--line)}
+.tbl .tnote{padding:5px 14px;font-size:15.5px;font-weight:700;background:var(--brand-ll);border-bottom:1px dotted var(--line)}
 .tbl.s-m header{background:#6d9eeb;color:#fff}.tbl.s-f header{background:#e06666;color:#fff}.tbl.s-main header{background:#e07a1f;color:#fff}
 .tbl.s-m .tn b,.tbl.s-f .tn b,.tbl.s-main .tn b,.tbl.s-m .cnt,.tbl.s-f .cnt,.tbl.s-main .cnt{color:#fff}
 .tbl.s-main .tag{background:#fff;color:#a85a10}
@@ -249,6 +282,7 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 .pn button{border:1px solid var(--brand);background:var(--card);color:var(--brand-d);border-radius:12px;height:48px;font-weight:800;font-size:17px}
 .pn button:disabled{opacity:.35}
 #seatlist{scroll-margin-top:calc(var(--bar-h) + 80px)}
+#qinfo{scroll-margin-top:calc(var(--bar-h) + 76px)}
 /* ---------- 密碼鎖 ---------- */
 .lockcard{display:flex;gap:12px;background:#f8f1e0;border:1px solid #e2cf9a;border-radius:14px;padding:14px;margin:10px 0}
 .lk-ico{font-size:32px;line-height:1.2}
@@ -281,7 +315,7 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
 
 /* ---------- 手機版（≤600px）：字級由 build.mjs 自動全部 -1px（__MOBILE_FONT__），下面只調間距與置頂列 ---------- */
 @media (max-width:600px){
-  body{font-size:17px}.hero::before{font-size:169px}.hero .kicker{font-size:13px}.hero h1{font-size:33px}.hero .names{font-size:21px}.hero .count{font-size:15px}.meta li{font-size:14.5px}.modebar{font-size:14px}.seg button{font-size:14px}.pill{font-size:14px}.pill-h{font-size:12px}.now-t{font-size:18px}.now-t small{font-size:13.5px}.now-n{font-size:14px}.sec-h h2{font-size:25px}.sec-h span{font-size:15px}.sub-h{font-size:16px}.time{font-size:20px}.time i{font-size:13px}.ttl{font-size:18px}.sum{font-size:14.5px}.badge{font-size:12.5px}.part-h{font-size:14px}.cars{font-size:16px}.flow{font-size:15px}ol.steps>li::before{font-size:14px}.chip{font-size:15px}.chip b{font-size:13.5px}.note{font-size:15.5px}.av{font-size:14.5px}.btn{font-size:15px}.gap .gap-in{font-size:15.5px}.done-banner{font-size:15px}.kit .k-t{font-size:17px}.kit .k-s{font-size:14px}.kit .k-n{font-size:14px}.chk em{font-size:14px}.clear{font-size:14px}.panel h3{font-size:18px}.st .r span{font-size:15px}.st .d{font-size:15.5px}.people{font-size:15.5px}details.fold>summary{font-size:18px}.grp i{font-size:14px}.searchbox input{font-size:18px}.searchbox .ico{font-size:19px}.qx{font-size:14px}.tchips button{font-size:17px}.tchips button.all{font-size:18px}.qinfo{font-size:15px}.ans .row .nm{font-size:19px}.ans .row .nm small{font-size:12px}.ans .row .tb2{font-size:19px}.ans .row .tb2 small{font-size:14px}.legend{font-size:13.5px}.tbl .tn{font-size:17px}.tbl .tn b{font-size:26px}.tbl .tag{font-size:13px}.tbl .cnt{font-size:14px}.tbl .pos{font-size:15px}.tbl.single li{font-size:20px}.tbl .tnote{font-size:13.5px}.pn button{font-size:16px}.lk-ico{font-size:31px}.lk-form input{font-size:19px}.lk-go{font-size:18px}.lk-rem{font-size:14.5px}.lk-err{font-size:15px}.lk-hint{font-size:15px}.foot{font-size:14px}.foot button{font-size:14px}.nav button{font-size:13.5px}.nav button span{font-size:22px}.nav button.now-b span{font-size:21px}
+  body{font-size:17px}.hero::before{font-size:169px}.hero .kicker{font-size:13px}.hero h1{font-size:33px}.hero .names{font-size:21px}.hero .count{font-size:15px}.meta li{font-size:14.5px}.modebar{font-size:14px}.seg button{font-size:14px}.pill{font-size:14px}.pill-h{font-size:12px}.now-t{font-size:18px}.now-t small{font-size:13.5px}.now-n{font-size:14px}.sec-h h2{font-size:25px}.sec-h span{font-size:15px}.sub-h{font-size:16px}.time{font-size:20px}.time i{font-size:13px}.ttl{font-size:18px}.sum{font-size:14.5px}.badge{font-size:12.5px}.part-h{font-size:14px}.cars{font-size:16px}.flow{font-size:15px}ol.steps>li::before{font-size:14px}.chip{font-size:15px}.chip b{font-size:13.5px}.note{font-size:15.5px}.av{font-size:14.5px}.btn{font-size:15px}.gap .gap-in{font-size:15.5px}.done-banner{font-size:15px}.kit .k-t{font-size:17px}.kit .k-s{font-size:14px}.kit .k-n{font-size:14px}.chk em{font-size:14px}.clear{font-size:14px}.panel h3{font-size:18px}.st .r span{font-size:15px}.st .d{font-size:15.5px}.people{font-size:15.5px}details.fold>summary{font-size:18px}.grp i{font-size:14px}.searchbox input{font-size:18px}.searchbox .ico{font-size:19px}.qx{font-size:14px}.tchips button{font-size:17px}.tchips button.all{font-size:18px}.qinfo{font-size:15px}.ans .row .nm{font-size:19px}.ans .row .nm small{font-size:12px}.ans .row .tb2{font-size:19px}.ans .row .tb2 small{font-size:14px}.ac-nm{font-size:21px}.ac-nm small{font-size:12px}.ac-me{font-size:14px}.ac-tb{font-size:16px}.ac-tb b{font-size:29px}.ac-tb span{font-size:14px}.ac-pos{font-size:13px}.ac-need{font-size:14px}.legend{font-size:13.5px}.tbl .tn{font-size:17px}.tbl .tn b{font-size:26px}.tbl .tag{font-size:13px}.tbl .cnt{font-size:14px}.tbl .pos{font-size:15px}.tbl.single li{font-size:20px}.tbl .tnote{font-size:14.5px}.pn button{font-size:16px}.lk-ico{font-size:31px}.lk-form input{font-size:19px}.lk-go{font-size:18px}.lk-rem{font-size:14.5px}.lk-err{font-size:15px}.lk-hint{font-size:15px}.foot{font-size:14px}.foot button{font-size:14px}.nav button{font-size:13.5px}.nav button span{font-size:22px}.nav button.now-b span{font-size:21px}
   :root{--bar-h:60px;--nav-h:60px}
   body{line-height:1.62}
   .wrap{padding:0 11px}
@@ -326,7 +360,8 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
   .tbls{gap:9px}
   .tbl header{padding:6px 11px}
   .tbl ul{padding:4px 11px 9px;gap:0 10px}
-  .tbl .tnote{padding:4px 11px 8px}
+  .tbl .tnote{padding:4px 11px}
+  .ac{padding:10px 8px 10px 12px;gap:10px}
   .pn button{height:44px}
   .lockcard{padding:11px;margin:8px 0}
   .foot{margin:22px 0 6px}
@@ -768,7 +803,7 @@ $("#kit0").innerHTML = `<div class="tl tl-plain"><div class="sec-h"><h2>出發�
 $("#kit0 .kit").style.marginLeft = "0";
 
 /* ---- 密碼保護：桌位名單、住家地址、電話以 AES-GCM 加密，輸入密碼後在這支手機上解密 ---- */
-const SECRET = {"v":"9FrwNPxTRONtGxOZ","s":"T+Jt/QhG1E+q1FTPaLojuA==","c":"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","i":600000};
+const SECRET = {"v":"sppOih2LVLyokLNh","s":"xKSXkEyqGewf9Q1vGiyaXQ==","c":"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","i":600000};
 let unlocked = false;
 const b64d = x => Uint8Array.from(atob(x), c=>c.charCodeAt(0));
 const normPw = x => String(x).toLowerCase().replace(/[\s\-_]/g,"");
@@ -900,7 +935,45 @@ function seatCard(t, opt={}){
   }).join("");
   const c = tableMarks(t);
   const notes = ["b","s","v"].filter(k=>c[k]).map(k=>`${MARK[k]}${MARK_TXT[k]} ${c[k]}`).join("　");
-  return `<article class="tbl s-${side} ${opt.single?"single":""} ${hits?"dim":""}" id="tbl-${t.n}"><header><span class="tn">第<b>${pad2(t.n)}</b>桌${pos}${tag}</span><span class="cnt">${t.names.length} 位</span></header><ul>${lis}</ul>${notes?`<div class="tnote">${notes}</div>`:""}</article>`;
+  return `<article class="tbl s-${side} ${opt.single?"single":""} ${hits?"dim":""}" id="tbl-${t.n}"><header><span class="tn">第<b>${pad2(t.n)}</b>桌${pos}${tag}</span><span class="cnt">${t.names.length} 位</span></header>${notes?`<div class="tnote">需準備：${notes}</div>`:""}<ul>${lis}</ul></article>`;
+}
+
+/* ---- 查詢結果卡 ---- */
+const POS_TXT = {"左牆":"左側靠牆","左走":"中央走道左側","右走":"中央走道右側","右牆":"右側靠牆"};
+function posLine(n){
+  const p = SEAT_POS[n], m = p && p.match(/^(\D+)(\d+)$/);
+  return m ? `${POS_TXT[m[1]]}，舞台往入口第 ${m[2]} 桌` : "";
+}
+function needLine(t){
+  const c = tableMarks(t);
+  const items = ["b","s","v"].filter(k=>c[k]).map(k=>`<span class="nd">${MARK[k]} ${MARK_TXT[k]} ${c[k]}</span>`);
+  return `<div class="ac-need"><span class="cnt">本桌 ${t.names.length} 位</span>${items.length ? items.join("") : `<span class="nd">無特殊需求</span>`}</div>`;
+}
+/* 迷你座位圖：同一份平面圖座標縮小，只亮出指定的桌子 */
+function miniPlan(hit){
+  const mx = x => 15 + (x-325)/952*110, my = y => 32 + (y-562)/1338*130;
+  let s = `<svg class="mini" viewBox="0 0 140 190" role="img" aria-label="迷你座位圖" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="1" width="138" height="188" rx="7" fill="#fffdf9" stroke="#d9cfc4" stroke-width="1.2"/>
+    <rect x="${mx(725)}" y="21" width="${mx(865)-mx(725)}" height="153" fill="#f6eee5"/>
+    <rect x="${mx(428)}" y="4" width="${mx(1163)-mx(428)}" height="14" rx="3" fill="#ffe9d2" stroke="#f0c9a0"/>
+    <text x="${mx(795)}" y="11.5" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="800" fill="#b94a00">舞台</text>
+    <text x="${mx(795)}" y="182" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#8a7a6b">▲ 入口</text>`;
+  SEATS.slice().sort((a,b)=>hit.has(a.n)-hit.has(b.n)).forEach(t=>{
+    const [x0,y0,r0] = PLAN[t.n], x = mx(x0), y = my(y0), on = hit.has(t.n), [fill,stroke] = SIDE_STYLE[sideOf(t.n)];
+    const r = on ? 12.5 : (r0 ? 10 : 8.5);
+    s += on
+      ? `<circle cx="${x}" cy="${y}" r="${r+3}" fill="none" stroke="var(--brand)" stroke-width="1.5" opacity=".45"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff3a8" stroke="var(--brand)" stroke-width="2.6"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="900" fill="#2b2118">${pad2(t.n)}</text>`
+      : `<g opacity=".5"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="7.5" font-weight="700" fill="#2b2118">${pad2(t.n)}</text></g>`;
+  });
+  return s + "</svg>";
+}
+/* h：查到的人（{nm,k,tr}），直接查桌號時為 null */
+function ansCard(t, h){
+  const side = sideOf(t.n);
+  const nm = h ? `<div class="ac-nm">${esc(h.nm)}${h.k?`<span class="ac-me k-${h.k}">${MARK[h.k]} ${MARK_TXT[h.k]}</span>`:""}${h.tr>1?"<small>相近結果</small>":""}</div>` : "";
+  return `<div class="ac s-${side} ${h&&h.tr>1?"sim":""}" data-jump="${t.n}" role="button" tabindex="0" aria-label="${h?esc(h.nm)+"，":""}第${t.n}桌，看本桌名單">
+    <div class="ac-txt">${nm}<div class="ac-tb">第<b>${pad2(t.n)}</b>桌<span>${[SEAT_TAG[t.n],SEAT_POS[t.n]].filter(Boolean).join("・")}</span></div><div class="ac-pos">${posLine(t.n)}</div>${needLine(t)}</div>
+    <div class="ac-map">${miniPlan(new Set([t.n]))}</div></div>`;
 }
 
 /* ---- 座位圖（SVG，可點選） ---- */
@@ -951,7 +1024,7 @@ let seatSel = "all";
 function renderSeats(){
   const raw = $("#q").value.trim();
   $("#qx").classList.toggle("on", !!raw);
-  $("#tchips").style.display = raw ? "none" : "";
+  $(".seatgrid").classList.toggle("searching", !!raw);
   $$("#tchips button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.t===String(seatSel))));
   const info = $("#qinfo"), box = $("#seatlist");
   $("#qans").innerHTML = "";
@@ -974,6 +1047,7 @@ function renderSeats(){
   if (tm && +tm[1]>=1 && +tm[1]<=SEATS.length){
     const t = SEATS.find(x=>x.n===+tm[1]);
     info.innerHTML = `第 <b>${pad2(t.n)}</b> 桌，共 ${t.names.length} 位`;
+    $("#qans").innerHTML = `<div class="ans">${ansCard(t, null)}</div>`;
     box.innerHTML = seatCard(t,{single:true});
     updatePlan(new Set([t.n]), null);
     return;
@@ -998,7 +1072,9 @@ function renderSeats(){
   useHits.sort((a,b)=>a.tr-b.tr || a.t-b.t);
   const approx = !strong.length;
   info.innerHTML = `找到 <b>${useHits.length}</b> 位${approx?"（字相同但順序不同，僅供參考）":""}${useHits.length>30?"，下方只列前 30 位的桌號":""}`;
-  const rows = useHits.slice(0,30).map(h=>`<button class="row ${h.tr>1?"sim":""}" data-jump="${h.t}"><span class="nm">${esc(h.nm)}${h.k?" "+MARK[h.k]:""}${h.tr>1?"<small>相近結果</small>":""}</span><span class="tb2 s-${sideOf(h.t)}">第 ${pad2(h.t)} 桌${SEAT_POS[h.t]?`<small>(${SEAT_POS[h.t]})</small>`:""}</span></button>`).join("");
+  /* 3 位以內：每人一張結果卡（含迷你座位圖）；更多人：精簡列表，附本桌需求 */
+  const needShort = n => { const c = tableMarks(SEATS.find(t=>t.n===n)); const s = ["b","s","v"].filter(k=>c[k]).map(k=>MARK[k]+c[k]).join(" "); return s ? `<small class="nd2">本桌需準備 ${s}</small>` : ""; };
+  const rows = useHits.length<=3 ? useHits.map(h=>ansCard(SEATS.find(t=>t.n===h.t), h)).join("") : useHits.slice(0,30).map(h=>`<button class="row ${h.tr>1?"sim":""}" data-jump="${h.t}"><span class="nm">${esc(h.nm)}${h.k?" "+MARK[h.k]:""}${h.tr>1?"<small>相近結果</small>":""}${needShort(h.t)}</span><span class="tb2 s-${sideOf(h.t)}">第 ${pad2(h.t)} 桌${SEAT_POS[h.t]?`<small>(${SEAT_POS[h.t]})</small>`:""}</span></button>`).join("");
   const re = kw ? null : new RegExp(Array.from(raw.replace(/\s+/g,"")).map(reEsc).join("\\s*"),"i");
   const byT = new Map();
   useHits.forEach(h=>{ if(!byT.has(h.t)) byT.set(h.t,{min:h.tr,set:new Set()}); const o=byT.get(h.t); o.min=Math.min(o.min,h.tr); o.set.add(h.nm); });
@@ -1010,6 +1086,7 @@ function renderSeats(){
 function mountSeats(){
 $("#s-seat").innerHTML = `
   <div class="sec-h"><h2>桌位</h2><span>共 ${SEATS.length} 桌・${SEAT_TOTAL} 位</span></div>
+  <div class="seatgrid">
   <div class="searchbox"><div class="inp"><span class="ico" aria-hidden="true">🔍</span>
     <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="姓名或桌號，例：衍仁、7" aria-label="搜尋賓客姓名">
     <button class="qx" id="qx" type="button" aria-label="清除搜尋">✕</button></div></div>
@@ -1018,13 +1095,31 @@ $("#s-seat").innerHTML = `
   <div class="planbox">${buildPlan()}
     <div class="legend"><span><i style="background:#ffe3c7;border-color:#f26a00"></i>主桌</span><span><i style="background:#dce8fb;border-color:#5f93e6"></i>男方</span><span><i style="background:#fbdddd;border-color:#dc5f5f"></i>女方</span><span>👶 嬰兒座椅</span><span>🛒 嬰兒推車</span><span>🥬 素食</span></div></div>
   <div class="tchips" id="tchips"><button class="all" data-t="all">總覽（全部 ${SEATS.length} 桌）</button>${SEATS.map(t=>`<button class="s-${sideOf(t.n)}" data-t="${t.n}">${pad2(t.n)}</button>`).join("")}</div>
-  <div id="seatlist"></div>`;
+  <div id="seatlist"></div>
+  </div>`;
 (function(){
   const q = $("#q"); let composing = false;
   const toList = () => $("#seatlist").scrollIntoView({behavior:"smooth",block:"start"});
   q.addEventListener("compositionstart",()=>{ composing = true; });
-  q.addEventListener("compositionend",()=>{ composing = false; renderSeats(); });
-  q.addEventListener("input",e=>{ if (!composing && !e.isComposing) renderSeats(); });
+  /* 結果出現時，若答案區已被捲到搜尋框上方，就把它拉回搜尋框正下方 */
+  const showAns = () => {
+    const sb = $(".searchbox").getBoundingClientRect(), qi = $("#qinfo").getBoundingClientRect();
+    if (q.value.trim() && qi.top < sb.bottom - 2) $("#qinfo").scrollIntoView({behavior:"instant",block:"start"});
+  };
+  const update = () => { renderSeats(); showAns(); };
+  q.addEventListener("compositionend",()=>{ composing = false; update(); });
+  q.addEventListener("input",e=>{ if (!composing && !e.isComposing) update(); });
+  /* 收鍵盤：按鍵盤上的「搜尋」／Enter，或手指碰到搜尋框以外的地方（含開始捲動） */
+  q.addEventListener("keydown",e=>{
+    if (e.key==="Enter" && !e.isComposing && !composing){ e.preventDefault(); q.blur(); showAns(); }
+  });
+  if (!window.__seatTouch){
+    window.__seatTouch = true;
+    document.addEventListener("touchstart",e=>{
+      const a = document.activeElement;
+      if (a && a.id==="q" && !e.target.closest(".searchbox")) a.blur();
+    },{passive:true});
+  }
   $("#qx").addEventListener("click",()=>{ q.value=""; renderSeats(); q.focus(); });
   $("#tchips").addEventListener("click",e=>{
     const b = e.target.closest("button[data-t]"); if(!b) return;
@@ -1045,6 +1140,7 @@ $("#s-seat").innerHTML = `
     const j = e.target.closest("[data-jump]");
     if (j){ const c=document.getElementById("tbl-"+j.dataset.jump); if(c){ q.blur(); c.scrollIntoView({behavior:"smooth",block:"start"}); } }
   });
+  $("#qans").addEventListener("keydown",e=>{ if ((e.key==="Enter"||e.key===" ") && e.target.matches(".ac")){ e.preventDefault(); e.target.click(); } });
   $("#seatlist").addEventListener("click",e=>{
     const s = e.target.closest("[data-step]");
     if (s){ const i = SEATS.findIndex(t=>t.n===+seatSel)+ +s.dataset.step; if(SEATS[i]){ seatSel=String(SEATS[i].n); renderSeats(); toList(); } }
