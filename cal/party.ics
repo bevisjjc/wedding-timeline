@@ -1,0 +1,377 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//wedding-timeline//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:婚禮流程（伴郎伴娘版）
+X-WR-TIMEZONE:Asia/Taipei
+BEGIN:VEVENT
+UID:a2-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T003000Z
+DTEND:20261212T010000Z
+SUMMARY:💒 迎娶預備
+DESCRIPTION:預計 08:30–09:00\n・男方結車彩／迎娶預備出發
+ ／迎娶人員全部上車\n・男方迎娶人員：新郎／伴郎\n・
+ 待 Luna 電聯確認後即可出發\n\n完整流程：https://bevisjjc.gi
+ thub.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 08:30）：迎娶預備
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 08:30）：迎娶預備
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a3-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T010000Z
+DTEND:20261212T011500Z
+SUMMARY:💒 迎娶出發 ＋ 新娘換裝
+DESCRIPTION:預計 09:00–09:15\n【男方　迎娶出發】\n・男方迎
+ 娶出發，出發禮車安排：\n　第一台車：司機（鄭仲呈）
+ 、伴郎*3\n　第二台車：司機（黃貞睿）、新郎\n　第三
+ 台車：司機（賴晁偉）\n【女方　新娘換裝】\n・媽媽進
+ 房協助新娘梳頭、Luna 協助引導十梳詞\n\n完整流程：https
+ ://bevisjjc.github.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 09:00）：迎娶出發 ＋ 新娘換裝
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 09:00）：迎娶出發 ＋ 新娘換裝
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a4-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T011500Z
+DTEND:20261212T012000Z
+SUMMARY:💒 男方迎娶抵達
+DESCRIPTION:預計 09:15–09:20\n・男方抵達鳴炮：男方由江景
+ 宸放短炮，女方由閔中強放長炮\n\n完整流程：https://bevis
+ jjc.github.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 09:15）：男方迎娶抵達
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 09:15）：男方迎娶抵達
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a7-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T013500Z
+DTEND:20261212T015000Z
+SUMMARY:💒 感恩父母
+DESCRIPTION:預計 09:35–09:50\n・※謝恩儀式前，新人與女方
+ 父母拍攝全家福\n・新人至客廳謝親恩\n・主婚人說一些
+ 祝福的話，蓋頭紗\n・伴娘千瑋放置帶路雞、摸蘋果紅包
+ （放新郎西裝口袋裡）、通知禮車預備\n\n完整流程：http
+ s://bevisjjc.github.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 09:35）：感恩父母
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 09:35）：感恩父母
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a8-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T015000Z
+DTEND:20261212T021000Z
+SUMMARY:💒 新娘出閣
+DESCRIPTION:預計 09:50–10:10\n・Luna 拿米篩遮頭，讓新娘慢慢
+ 上車\n・車次人數安排：\n　第一台車：司機（鄭仲呈）
+ 、伴郎*3\n　第二台車：司機（黃貞睿）、媒人（Luna）、
+ 新郎、新娘\n　第三台車：司機（賴晁偉）、伴娘*3\n\n完
+ 整流程：https://bevisjjc.github.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 09:50）：新娘出閣
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 09:50）：新娘出閣
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a9-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T021000Z
+DTEND:20261212T023000Z
+SUMMARY:💒 迎娶出發 ＋ 通知男方家
+DESCRIPTION:預計 10:10–10:30\n【出發】\n・Luna 確認全數人都
+ 上車再出發男方家\n・並電聯男方親友 傅芳美（新郎妹
+ 妹）\n【提醒男方家：新人即將抵達】\n・Luna 電聯男方
+ 親友 傅芳美\n・請男方家人迴避\n\n完整流程：https://bevis
+ jjc.github.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 10:10）：迎娶出發 ＋ 通知男方
+ 家
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 10:10）：迎娶出發 ＋ 通知男方家
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a10-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T023000Z
+DTEND:20261212T024000Z
+SUMMARY:💒 新人抵達
+DESCRIPTION:預計 10:30–10:40\n・抵達男方家\n・Luna 以米篩遮
+ 頭接新娘\n・男方傅芳美捧蘋果請新娘下車，新娘摸蘋果
+ 後壓紅包致謝下車\n\n完整流程：https://bevisjjc.github.io/wedd
+ ing-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 10:30）：新人抵達
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 10:30）：新人抵達
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a11-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T024000Z
+DTEND:20261212T025000Z
+SUMMARY:💒 新人入房
+DESCRIPTION:預計 10:40–10:50\n・媒人說吉祥話，伴娘千瑋讓
+ 帶路雞鳴啼\n・新人入房 （屬虎勿入）\n・坐同心椅，上
+ 面放新郎褲子（褲子口袋內有紅包）\n・新郎揭頭紗、吃
+ 湯圓（要坐五分鐘喔）\n\n完整流程：https://bevisjjc.github.i
+ o/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 10:40）：新人入房
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 10:40）：新人入房
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T050000Z
+DTEND:20261212T053000Z
+SUMMARY:💒 女方伴娘岳彣梳化
+DESCRIPTION:預計 13:00–13:30\n・女方伴娘 岳彣 梳化\n\n完整
+ 流程：https://bevisjjc.github.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 13:00）：女方伴娘岳彣梳化
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 13:00）：女方伴娘岳彣梳化
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p3-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T072000Z
+DTEND:20261212T074500Z
+SUMMARY:💒 出發宴會廳
+DESCRIPTION:預計 15:20–15:45\n・出發人員：新郎、新娘、伴
+ 郎、伴娘（千）\n・目的地：萊特薇庭 6 樓（臺中市西屯
+ 區龍富路五段 396 號）\n\n完整流程：https://bevisjjc.github.io
+ /wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 15:20）：出發宴會廳
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 15:20）：出發宴會廳
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:n2-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T083000Z
+DTEND:20261212T093000Z
+SUMMARY:💒 事前準備 ＋ 彩排
+DESCRIPTION:預計 16:30–17:30\n・梳化順序：新郎媽媽＋新郎
+ 補妝 → 新娘媽媽\n・Luna 測試電腦\n・一進彩排，彩排結
+ 束後約 17:30 開放賓客入場\n・彩排人員：雙方主婚人*4＋
+ 新郎新娘＋江景宸、鄭宇君\n\n完整流程：https://bevisjjc.gi
+ thub.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 16:30）：事前準備 ＋ 彩排
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 16:30）：事前準備 ＋ 彩排
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:n3-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T090000Z
+DTEND:20261212T100000Z
+SUMMARY:💒 迎賓
+DESCRIPTION:預計 17:00–18:00\n・收禮、發餅方式：分開收禮
+ 、女方發餅\n・男方收禮、招待人員：劉允灴、李欣怡\n
+ ・女方收禮、招待人員：岳彣、黃玉芬\n・發餅人員：Luc
+ y\n・17:00 工作人員便當送到宴會廳交給總招待（已向萊
+ 特薇庭訂購）：15 份（Luna、Luna 助理、新秘、新秘助理
+ 、平面*2、動態*2、花藝*7）\n\n完整流程：https://bevisjjc.gi
+ thub.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 17:00）：迎賓
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 17:00）：迎賓
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:n4-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T100000Z
+DTEND:20261212T102000Z
+SUMMARY:💒 第一次進場（儀式）
+DESCRIPTION:預計 18:00–18:20\n・男方主婚人進場 → 入席\n・
+ 女方主婚人進場 → 入席\n・1-2 進場形象影片 V2（片長 1 
+ 分 00 秒）\n・新郎拿捧花進場至中央，轉身等待\n・新娘
+ 進場至中央 → 新郎將捧花交給新娘 → 一起上台\n・由
+ 伴郎江景宸、伴娘鄭宇君遞上誓詞 → 新人交換誓詞（順
+ 序：新郎 → 新娘）\n・由伴郎江景宸、伴娘鄭宇君遞上
+ 戒指 → 新人交換戒指（順序：新郎 → 新娘）\n・新人
+ 親吻\n・新人進行香檳塔儀式\n・雙方主婚人上台 → 舉
+ 杯敬酒 → 入席\n\n完整流程：https://bevisjjc.github.io/wedding-
+ timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 18:00）：第一次進場（儀式）
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 18:00）：第一次進場（儀式）
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:n6-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T110000Z
+DTEND:20261212T112500Z
+SUMMARY:💒 第二次進場 ＋ 遊戲
+DESCRIPTION:預計 19:00–19:25\n・2-1 獎品影片（片長 00 分 11 
+ 秒）\n・新人進場餵酒嘴，有喝到酒的賓客可獲得新人贈
+ 送 T-shirt\n・拿到 T-shirt 的朋友可進行遊戲 → 遊戲 1：節
+ 奏黑白切　共 20 位朋友出列 → 分兩隊節奏黑白猜接龍 
+ → 勝利隊伍 10 人\n・遊戲 2：指令大賽　10 人玩指令遊
+ 戲，淘汰 5 人\n・遊戲 3：終極密碼　每人寫下 100 以內
+ 的數字，取與新人公布密碼最接近的 2 位 → 2 位朋友猜
+ 拳三戰兩勝，最終 1 位勝出\n・新人頒發機票獎項 → 朋
+ 友合照入席\n\n完整流程：https://bevisjjc.github.io/wedding-timel
+ ine/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 19:00）：第二次進場 ＋ 遊戲
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 19:00）：第二次進場 ＋ 遊戲
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:n7-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T112500Z
+DTEND:20261212T115500Z
+SUMMARY:💒 逐桌敬酒
+DESCRIPTION:預計 19:25–19:55\n・新人＋雙方主婚人逐桌敬酒\n
+ ・賓客用餐，新人自由活動\n\n完整流程：https://bevisjjc.gi
+ thub.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 19:25）：逐桌敬酒
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 19:25）：逐桌敬酒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:n9-party@wedding-timeline.20261212
+DTSTAMP:20261211T153744Z
+DTSTART:20261212T124000Z
+DTEND:20261212T140000Z
+SUMMARY:💒 退場 ＆ 送客
+DESCRIPTION:預計 20:40–22:00 起\n・新人退場 → 於拍照區準
+ 備送客\n\n完整流程：https://bevisjjc.github.io/wedding-timeline/
+URL:https://bevisjjc.github.io/wedding-timeline/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:10 分鐘後（預計 20:40）：退場 ＆ 送客
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:現在（預計 20:40）：退場 ＆ 送客
+END:VALARM
+END:VEVENT
+END:VCALENDAR
