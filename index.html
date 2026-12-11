@@ -446,8 +446,8 @@ details.fold .fold-body{background:var(--card);border:1px solid var(--line);bord
       <li>🍽 晚宴 26 桌</li>
       <li>📍 萊特薇庭</li>
       <li>🎤 主持 Luna</li>
-      <li>🧑‍💼 總招待 江景宸</li>
-      <li>👗 新郎 1 套／新娘 儀式＋白紗＋黑色晚禮服</li>
+      <li>🧑‍💼 總招待 江景宸（伴郎）</li>
+      <li>👗 新郎 1 套／新娘 儀式＋白紗＋晚禮服</li>
     </ul>
     <div class="modebar">
       <span>顯示方式</span>
@@ -541,7 +541,7 @@ const KITS = {
     ["tissue","落淚、擦汗、擦手，隨時用得到"],
     ["water","一天很長，新人常忘記喝水"]
   ]},
-  k1:{ t:"迎娶應急包", s:"05:00～11:05 · 這段最可能用到", items:[
+  k1:{ t:"迎娶應急包", s:"05:00～11:15 · 這段最可能用到", items:[
     ["bouquet","09:25 新郎要單膝下跪獻上，出發前確認有帶"],
     ["redenv","蘋果紅包、財褲紅包、臨時要多包一個"],
     ["tissue","新娘感動落淚、補淚、擦手"],
@@ -574,7 +574,7 @@ const KITS = {
     ["sew","西裝或禮服縫線突然綻開"],
     ["stain","白紗、西裝上的小污漬"],
     ["tissue","誓詞感動落淚；擦手汗後再握戒指"],
-    ["breath","kiss the bride 之前"],
+    ["breath","新人親吻之前"],
     ["pen","誓詞卡寫錯、臨時記事"],
     ["band","高跟鞋、新皮鞋磨腳"],
     ["power","拍攝、聯絡不斷電"]
@@ -599,14 +599,14 @@ const KITS = {
 /* ---- 時間軸 ----
    s=開始 e=結束  prep=誰準備什麼  (m男方 f女方 c新人 h飯店 l Luna)  */
 const SECTIONS = [
-{ id:"am", label:"迎娶", note:"上午 05:00–11:05", items:[
+{ id:"am", label:"迎娶", note:"上午 05:00–11:15", items:[
   {kit:"k1"},
   {id:"a1", s:"05:00", e:"08:30", t:"新人開妝", lines:[
-    "新娘開妝：**預計 05:00**，地點：新娘家（無需同梳化親友）",
+    "新娘開妝：**05:00**，地點：新娘家（無需同梳化親友）",
     "**06:00** 新郎至**女方家**梳化",
     "**06:30** 彩妝師至新郎家化新郎媽媽",
-    "**08:30** 莉茵去新郎家接彩妝師"],
-   notes:["莉茵 Dring **05:00** 到場（2 位）｜平面攝影 MR2 **06:30** 到場（2 位）",
+    "**08:30** 莉茵去新郎家接彩妝師至新家"],
+   notes:["莉茵 Dring **05:30** 到場（2 位）｜平面攝影 MR2 **06:30** 到場（2 位）",
           "男方主婚人：父 傅學勳／母 王明珠｜女方主婚人：父 岳　牧／母 黃玉琳"]},
   {id:"a2", s:"08:30", e:"09:00", t:"迎娶預備", lines:[
     "男方結車彩／迎娶預備出發／迎娶人員**全部上車**",
@@ -624,29 +624,29 @@ const SECTIONS = [
     "男方抵達鳴炮：**男方由江景宸放短炮，女方由閔中強放長炮**"],
    prep:[["f","長炮"]]},
   {id:"a5", s:"09:20", e:"09:25", t:"女方拜轎", lines:[
-    "女方 **黃蔚傑** 拿兩顆蘋果裝圓盤內，請新郎下車",
+    "女方 **黃蔚傑**（表弟）拿兩顆蘋果裝圓盤內，請新郎下車",
     "新郎摸一下蘋果，拿蘋果壓住紅包"],
    prep:[["f","蘋果*2、圓盤"]]},
   {id:"a6", s:"09:25", e:"09:35", t:"新郎親迎", lines:[
-    "**新郎進行愛妻宣言**",
+    "**新郎宣讀愛妻宣言**",
     "新娘下樓到客廳（坐定沙發）",
     "單膝下跪將捧花交給新娘，幫新娘穿鞋"],
-   prep:[["c","婚鞋、椅子"]]},
+   prep:[["c","婚鞋、沙發"]]},
   {id:"a7", s:"09:35", e:"09:50", t:"感恩父母", lines:[
-    "**新人與女方父母拍攝全家福**",
-    "（主婚人坐定沙發）新人至客廳謝親恩",
+    "!!※謝恩儀式前，新人與女方父母拍攝全家福!!",
+    "新人至客廳謝親恩",
     "主婚人說一些祝福的話，蓋頭紗",
-    "**伴娘千瑋**於玄關拿帶路雞、摸蘋果紅包、通知禮車預備"],
+    "**伴娘千瑋**放置帶路雞、**摸蘋果紅包（放新郎西裝口袋裡）**、通知禮車預備"],
    prep:[["f","紅包*1、帶路雞*1"],["l","跪墊"]]},
   {id:"a8", s:"09:50", e:"10:10", t:"新娘出閣", lines:[
     "**Luna 拿米篩遮頭**，讓新娘慢慢上車","車次人數安排："],
    cars:["第一台車：司機（鄭仲呈）、伴郎*3","第二台車：司機（黃貞睿）、媒人（Luna）、新郎、新娘","第三台車：司機（賴晁偉）、伴娘*3"]},
   {id:"a9", s:"10:10", e:"10:30", t:"迎娶出發 ＋ 通知男方家", parts:[
-    {h:"出發", lines:["**Luna 確認全數人都上車**再出發男方家","並電聯男方親友 **傅芳美**"]},
-    {h:"提醒男方家：新人即將抵達", lines:["Luna 電聯男方親友 **傅芳美**","請男方家人迴避"], notes:["男方家人於社區大廳休憩"]}
+    {h:"出發", lines:["**Luna 確認全數人都上車**再出發男方家","並電聯男方親友 **傅芳美**（新郎妹妹）"], tel:"fang"},
+    {h:"提醒男方家：新人即將抵達", lines:["Luna 電聯男方親友 **傅芳美**","請男方家人迴避"], tel:"fang", notes:["男方家人於社區大廳休憩"]}
   ]},
   {id:"a10", s:"10:30", e:"10:40", t:"新人抵達", lines:[
-    "抵達新家（莉茵 check 妝容再離開）",
+    "抵達男方家",
     "Luna 以米篩遮頭接新娘",
     "**男方傅芳美捧蘋果請新娘下車**，新娘摸蘋果後壓紅包致謝下車"],
    prep:[["m","蘋果、圓盤"]]},
@@ -657,11 +657,10 @@ const SECTIONS = [
     "新郎揭頭紗、**吃湯圓**（要坐五分鐘喔）"],
    prep:[["m","財褲、財褲紅包*4、湯圓"]]},
   {done:"····· 儀式圓滿完成 ·····"},
-  {id:"a12", s:"11:00", e:"11:05", t:"新娘茶", lines:[
+  {id:"a12", s:"11:00", e:"11:15", t:"新娘茶", lines:[
     "**新人向男方長輩*6 奉茶**，長輩給紅包",
-    "新人準備日常用品回禮"],
-   prep:[["c","洗手乳等日用品"]]},
-  {id:"g1", gap:true, s:"11:05", e:"13:00", t:"流程表此段未排定"}
+    "新人準備日常用品回禮"]},
+  {id:"g1", gap:true, s:"11:15", e:"13:00", t:"流程表此段未排定"}
 ]},
 { id:"pm", label:"下午", note:"13:00–15:45 梳化・補妝・出發", items:[
   {kit:"k2"},
@@ -678,39 +677,36 @@ const SECTIONS = [
   {kit:"k3"},
   {id:"n1", s:"15:45", e:"16:30", t:"頂樓拍攝 ＋ 現場佈置", lines:[
     "**15:45～16:00** 新人至頂樓拍攝 10 分鐘",
-    "**16:00** 莉茵到現場、花藝開始佈置"],
-   notes:["婚禮佈置：花蕪（6～7 位），區域：拍照區＋收禮桌＋相本桌"]},
+    "**16:00** 莉茵到現場"],
+   notes:["婚禮佈置：花蕪（7 位）**16:30 進場**，區域：拍照區＋收禮桌＋相本桌"]},
   {id:"n2", s:"16:30", e:"17:30", t:"事前準備 ＋ 彩排", lines:[
     "梳化順序：新郎媽媽＋新郎補妝 → 新娘媽媽",
     "**Luna 測試電腦**",
     "**一進彩排**，彩排結束後約 **17:30 開放賓客入場**",
     "彩排人員：雙方主婚人*4＋新郎新娘＋江景宸、鄭宇君"],
    notes:["Luna **16:30** 到場（含音控）｜動態攝影 Kc **16:40** 到場",
-          "播放筆電人員：Luna 的音控",
-          "江景宸、鄭宇君一到會場，至新娘房拿 **戒盒＋誓詞本**",
-          "伴郎、伴娘、新郎都有胸花",
-          "管家、伴娘協助玄關禮金桌、迎賓桌、場內佈置擺放：鱷魚＋小物全都擺放，主桌無桌排、紙巾",
-          "便當 **17:00 送到**，伴郎江景宸確認 15 份＋發送"]},
+          "播放筆電人員：Luna 音控"]},
   {id:"n3", s:"17:00", e:"18:00", t:"迎賓", lines:[
     "收禮、發餅方式：**分開收禮、女方發餅**",
     "男方收禮、招待人員：**劉允灴、李欣怡**",
     "女方收禮、招待人員：**岳彣、黃玉芬**",
     "發餅人員：**Lucy**",
-    "工作人員便當（已向萊特薇庭訂購）：**15 份**（Luna、助理、新秘、助理、平面*2、動態*2、花藝*7）"],
-   music:"01 迎賓音樂", video:"待機影片"},
+    "**17:00** 工作人員便當送到宴會廳**交給總招待**（已向萊特薇庭訂購）：**15 份**（Luna、Luna 助理、新秘、新秘助理、平面*2、動態*2、花藝*7）"],
+   notes:["**17:00** 可上頂樓拍攝"],
+   music:"01 迎賓音樂", video:"1-1 主視覺"},
 
   {sub:"晚宴 ｜ 第一次進場"},
   {id:"n4", s:"18:00", e:"18:20", t:"第一次進場（儀式）", music:"", video:"主螢幕：主視覺 ／ 副螢幕：主視覺", steps:[
-    {t:"男方主婚人進場 → 入席", music:"001（主婚人）Amore mio aiutami", note:"伴郎江景宸、伴娘鄭宇君走至台前準備"},
+    {t:"男方主婚人進場 → 入席", music:"001（主婚人）Amore mio aiutami"},
     {t:"女方主婚人進場 → 入席"},
-    {t:"**形象影片**（片長約 1 分鐘）", music:"筆電播放", hl:true, video:"主螢幕、副螢幕：形象影片"},
-    {t:"**新郎進場**至中央，轉身等待", music:"002（新郎）Can't Help Falling in Love", prep:[["c","捧花（花蕪）"]]},
-    {t:"**新娘拿捧花進場**至中央 → 與新郎相遇、面向舞台 → 一起上台", music:"003（新娘）Can't Help Falling in Love"},
+    {t:"**1-2 進場形象影片 V2**（片長 1 分 00 秒）", music:"筆電播放（前後統一）", hl:true},
+    {t:"**新郎拿捧花進場**至中央，轉身等待", music:"002（新郎）Can't Help Falling in Love", prep:[["c","捧花"]]},
+    {t:"**新娘進場**至中央 → **新郎將捧花交給新娘** → 一起上台", music:"003（新娘）剪-Can't Help Falling in Love"},
     {t:"由伴郎江景宸、伴娘鄭宇君遞上誓詞 → **新人交換誓詞**（順序：新郎 → 新娘）", music:"004（儀式）We Still Share the Same Sky", prep:[["c","誓詞卡*2"],["h","Mic*1"]]},
     {t:"由伴郎江景宸、伴娘鄭宇君遞上戒指 → **新人交換戒指**（順序：新郎 → 新娘）", prep:[["c","戒指、戒盒"]]},
-    {t:"**you may kiss the bride**"},
-    {t:"新人進行**香檳塔儀式**", prep:[["h","香檳塔儀式（二進前撤下）"]]},
-    {t:"雙方主婚人上台 → 舉杯敬酒 → 入席", music:"005（舉杯）Be Our Guest", prep:[["h","酒杯（果汁）*6"]]}
+    {t:"**新人親吻**"},
+    {t:"新人進行**香檳塔儀式**", prep:[["h","香檳塔儀式"]]},
+    {t:"雙方主婚人上台 → 舉杯敬酒 → 入席", music:"005（舉杯）剪-Be Our Guest", prep:[["h","酒杯（果汁）*6"]]}
   ]},
 
   {sub:"晚宴 ｜ 用餐 · 二進 · 敬酒 · 送客"},
@@ -721,59 +717,63 @@ const SECTIONS = [
     "**新娘換第二套敬酒禮服**（換裝 30 分鐘）",
     "賓客享用餐點"],
    music:"02 用餐音樂", video:"主螢幕：主視覺 ／ 副螢幕：婚紗輪播"},
-  {id:"n6", s:"19:00", e:"19:25", t:"第二次進場 ＋ 遊戲", lines:[
-    "**獎品影片**（片長約 11 秒）",
-    "伴郎江景宸、伴娘岳彣至門邊 standby",
-    "新人**牽手進場餵酒嘴**，喝酒的賓客可獲得 T-shirt（20 人）",
-    "拿到 T-shirt 的親友可進行遊戲（音樂：woah）："],
-   flow:["20 人・節奏黑白猜","10 人・反指令大賽","5 人・數字遊戲","2 人・猜拳","🎫 贏得機票"],
-   music:"006（二進）Swag Surfin’ → 007（遊戲）", video:"主螢幕、副螢幕：tokyo 影片＋遊戲說明簡報",
-   prep:[["c","酒、酒嘴、T-shirt*20 件"]]},
+  {id:"n6", s:"19:00", e:"19:25", t:"第二次進場 ＋ 遊戲", steps:[
+    {t:"**2-1 獎品影片**（片長 00 分 11 秒）", music:"筆電播放（前後統一）", hl:true},
+    {t:"新人**進場餵酒嘴**，有喝到酒的賓客可獲得新人贈送 T-shirt", music:"006（二進）Swag Surfin’", video:"獎品影片停留最後的畫面", prep:[["c","琴酒、酒嘴、T-shirt*20 件"]], note:"伴郎江景宸、伴娘岳彣協助發送"},
+    {t:"拿到 T-shirt 的朋友可進行遊戲 → **遊戲 1：節奏黑白切**　共 20 位朋友出列 → 分兩隊節奏黑白猜接龍 → 勝利隊伍 10 人", music:"007（遊戲襯底）Jump ／ 008（遊戲 1）WOAH", video:"遊戲字卡 1（前後統一）"},
+    {t:"**遊戲 2：指令大賽**　10 人玩指令遊戲，淘汰 5 人", music:"009（遊戲 2）Pump It Up", video:"遊戲字卡 2（前後統一）"},
+    {t:"**遊戲 3：終極密碼**　每人寫下 100 以內的數字，取與新人公布密碼最接近的 2 位 → 2 位朋友猜拳三戰兩勝，最終 1 位勝出", music:"010（遊戲 3）Feel So Good", video:"遊戲字卡 3、4（前後統一）", prep:[["c","字板*5、筆*5"]]},
+    {t:"新人頒發**機票獎項** → 朋友合照入席", music:"007（遊戲襯底）Jump", video:"前：主視覺 ／ 後：待確認", prep:[["c","機票示意板*1"]]}
+  ]},
   {id:"n7", s:"19:25", e:"19:55", t:"逐桌敬酒", lines:[
     "**新人＋雙方主婚人**逐桌敬酒",
     "賓客用餐，新人自由活動"],
    music:"03 用餐音樂", video:"主螢幕：主視覺 ／ 副螢幕：婚紗輪播", prep:[["h","酒杯（果汁）*6"]]},
-  {id:"g2", gap:true, s:"19:55", e:"20:35", t:"流程表此段未排定"},
+  {id:"n7b", s:"19:55", e:"20:35", t:"用餐", lines:[
+    "賓客用餐，新人自由活動"],
+   music:"03 用餐音樂"},
   {id:"n8", s:"20:35", e:"20:40", t:"致詞", lines:[
-    "**伴郎江景宸**上台致詞 → **新郎**致詞"],
-   music:"008（致詞）ONE MORE TIME", video:"主螢幕：主視覺 ／ 副螢幕：主視覺", prep:[["h","Mic*1"]]},
+    "**新郎**致詞"],
+   music:"011（致詞）ONE MORE TIME", video:"前：主視覺 ／ 後：待確認", prep:[["h","Mic*1"]]},
   {id:"n9", s:"20:40", e:"22:00", open:true, t:"退場 ＆ 送客", lines:[
     "新人退場 → 於拍照區準備送客"],
-   music:"送客音樂", video:"主螢幕：主視覺 ／ 副螢幕：主視覺", prep:[["h","送客籃＋喜糖"]]}
+   music:"送客音樂", prep:[["h","送客籃＋喜糖"]]}
 ]}
 ];
 
 /* ---- 資訊頁資料 ---- */
 const VENUES_PUB = [ { "n": "晚宴｜萊特薇庭 6 樓", "a": "臺中市西屯區龍富路五段396號", "u": "15:20 出發、15:45 起", "link": "https://maps.app.goo.gl/kfroe3yvr7FGwBHn7?g_st=ic" } ];
-let VENUES_SEC = [], SECRET_TEL = null;
+let VENUES_SEC = [], SECRET_TEL = null, SECRET_TELS = {};
+function fillTels(){ $$(".tel-slot").forEach(el=>{ const t = SECRET_TELS[el.dataset.tel]; el.innerHTML = t ? `<a class="btn ghost" href="tel:${t[0]}">📞 撥打 ${esc(t[1])} ${t[0]}</a>` : `<span class="lk-hint">🔒 電話需要密碼（到「資訊」頁解鎖）</span>`; }); }
 const STAFF = [
-  {r:"新娘造型師", v:"莉茵 Dring（2 位）", t:"05:00"},
+  {r:"新娘造型師", v:"莉茵 Dring（2 位）", t:"05:30"},
   {r:"平面攝影", v:"MR2 Photography（2 位）", t:"06:30"},
   {r:"動態攝影", v:"Kc 影像製作（2 位）", t:"16:40", tel:1},
-  {r:"婚禮主持", v:"燈塔夥伴：Luna＋音控（2 位）", t:"迎娶 08:30／晚宴 16:30"},
-  {r:"婚禮佈置", v:"花蕪（6～7 位）｜拍照區＋收禮桌＋相本桌", t:"16:00 進場"},
+  {r:"婚禮主持", v:"燈塔夥伴：Luna（迎娶 1 位）／Luna＋音控（晚宴 2 位）", t:"迎娶 08:30／晚宴 16:30"},
+  {r:"婚禮佈置", v:"花蕪（7 位）｜拍照區＋收禮桌＋相本桌", t:"16:30 進場"},
   {r:"喜餅", v:"順道｜萊特薇庭代收 65 盒（訂 85 盒），20 盒送男方家", t:""}
 ];
 const PEOPLE = [
   ["Luna","婚禮主持、媒人（米篩、電聯、音控）"],
-  ["江景宸","總招待、伴郎（放短炮、遞誓詞／戒指、致詞、確認便當）"],
+  ["江景宸","總招待、伴郎（放短炮、遞誓詞／戒指、二進協助發送 T-shirt、收便當）"],
   ["鄭宇君","伴娘（遞誓詞／戒指、彩排）"],
-  ["千瑋","伴娘（帶路雞、紅包、通知禮車）"],
-  ["岳彣","伴娘（13:00 梳化、二進 standby）｜女方收禮招待"],
+  ["千瑋","伴娘（帶路雞、摸蘋果紅包、通知禮車）"],
+  ["岳彣","伴娘（13:00 梳化、二進協助發送 T-shirt）｜女方收禮招待"],
   ["禮車司機","第一台 鄭仲呈｜第二台 黃貞睿｜第三台 賴晁偉"],
   ["閔中強","女方放長炮"],
-  ["黃蔚傑","女方拜轎（蘋果＋圓盤）"],
-  ["傅芳美","男方親友（捧蘋果請新娘下車、接應）"],
+  ["黃蔚傑","表弟｜女方拜轎（蘋果＋圓盤）"],
+  ["傅芳美","新郎妹妹｜男方親友（捧蘋果請新娘下車、接應）"],
   ["男方收禮","劉允灴、李欣怡"],
   ["女方收禮","岳彣、黃玉芬"],
   ["發餅","Lucy"]
 ];
 const GEAR = [
-  ["儀式用品",["車頭彩*1","手把花*12（三台車）","蘋果紅包*2","米篩*1","防風打火機*2","短鞭炮*2","長鞭炮*2","帶路雞*1","排梳*1","蘋果*4","圓盤*2","財褲*1","財褲紅包*4","湯圓"]],
-  ["位上禮",["小零錢包","桌牌（每桌）"]],
-  ["佈置",["相本*2","小相框*5","大相框*1"]],
-  ["流程",["捧花","誓詞卡*2","戒指","戒盒","酒","酒嘴","T-shirt*20 件","遊戲禮物"]],
-  ["備品",["婚紗（1 儀式 1 白 1 晚）","婚鞋","西服","便服","便鞋","卸妝用品","NU bra"]]
+  ["儀式用品",["車頭彩*1","手把花*12（三台車）","蘋果紅包*2","米篩*1","防風打火機*2","短鞭炮*2","長鞭炮*2","帶路雞*1","排梳*1","蘋果*4","圓盤*2","財褲*1","財褲紅包*4","湯圓","捧花"]],
+  ["位上禮",["小零錢包","桌牌（每桌）","鱷魚迎賓卡"]],
+  ["佈置",["相本*2","桌面小相框*5","桌面大相框*1","大圖*1（畫架）","簽到本*1","文具","貼紙"]],
+  ["流程",["捧花","誓詞卡*2","戒指","戒盒","酒","酒嘴","T-shirt*20 件","機票示意板*1","亮粉","字板*5","筆*5"]],
+  ["備品",["婚紗（1 儀式 1 白 1 晚）","婚鞋","西服","便服","便鞋","卸妝用品","NU bra"]],
+  ["接待",["收禮牌*2","禮金本*2"]]
 ];
 
 /* =====================================================================
@@ -799,6 +799,7 @@ function renderPart(p){
   let h = "";
   if (p.h) h += `<div class="part-h">${esc(p.h)}</div>`;
   if (p.lines) h += `<ul class="lines">${p.lines.map(l=>`<li>${fmt(l)}</li>`).join("")}</ul>`;
+  if (p.tel) h += `<div class="tel-slot" data-tel="${p.tel}"></div>`;
   if (p.cars) h += `<div class="cars">${p.cars.map(c=>`<div>${esc(c)}</div>`).join("")}</div>`;
   if (p.flow) h += `<div class="flow">${p.flow.map(x=>`<span>${esc(x)}</span>`).join("<em>→</em>")}</div>`;
   if (p.steps) h += `<ol class="steps">${p.steps.map(s=>`<li class="${s.hl?"hl":""}">${fmt(s.t)}${avLine(s.music, s.video)}${chips(s.prep)}${s.note?`<div class="note">${esc(s.note)}</div>`:""}</li>`).join("")}</ol>`;
@@ -844,7 +845,7 @@ $("#kit0").innerHTML = `<div class="tl tl-plain"><div class="sec-h"><h2>出發�
 $("#kit0 .kit").style.marginLeft = "0";
 
 /* ---- 密碼保護：桌位名單、住家地址、電話以 AES-GCM 加密，輸入密碼後在這支手機上解密 ---- */
-const SECRET = {"v":"V7Ncym8flMsZUl2X","s":"ADa8WgQ5gruxOK3PDE5CgA==","c":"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","i":600000};
+const SECRET = {"v":"VI8iP82lv5Hk91qp","s":"87rtJ43cPZLhdiYUa/cDGA==","c":"Motc4TEipXOwv3wYdzfiTyf2/15WxUyNDyjARUHsZsN8YndHm2waHuB0Sx4rcqwlIfIC3Dg9xi1tBgTQwmoNvsxEBW8xPbS6FOYWjkXLk2Paj+r69bbqK4CkNdEjEfei13I2nLNpz6+bUIbvvEr7KRGJJjfl6nOCDVurgvwkUbtrvk0MIHSGvoQ0j/xM952AyNeAGM2gwIAK6NudUfx++9s04LDqtzuSeH1S7Ao1iW+mdNW3ItzrTlwl5C5HUNIwHspNchA2HX0RNsUXN5qMB6nl6j+SEA/2BLciPH/Th2843kprKBVRPeX2CP9Zbphh6Ku5se1F57r8u0eyZrRlRq6nJMTPMPqFfyp34F8CdGc7NwfmkCOSkcwOjESR4zshHb9xAZl+ukzxJX/wXREfOFPWO4C3x2V99/0I/0N4NCX3NxjSTYvL3/gw5OFVHQtWtoQttiRZTFQ/u/1o18LaHC73wtUFNDY5lnceYsK8MoYKNNJV+aIL94eNUa6cfJig3bvZakTBDiur/r8MUczoDYt6pzWbRM0PCE8J4Vysp7BfNz5BBwyK78ARfYtkhAt9YlzV27YLkrzUQbSQBAH3FNmat/UQnLyxNNY0BavGIKKyDlkCwsbWAkEHF69vSp+NRnquWgId/IjXJCnf6WP8OXGuMwSi3FhuY/L63idyQdG8fJhAd6b8Q2Qgrwcr9j7H+ras/NMbEHWwKeKSKd2cZQ8fTe6AR4UwxY6FtOKIi+6kCZoD7meVVSJypdqWZHN1Ry7j2Pn+ZrCGHdLIOtnhtT409n89I2fFyQuuJEifBOmPRXMZjiugKNAMEZPggnt1JBnDSobNp7oSyxyH9fiTfv91ma84/mfmKvTh6LNC5PFZtzmGE5cnPPZ0d5QntxaEFjAlisPraA5gWsanjIsiEq0lSr5Ejcs0YvbkYEK5sryygTfVb3+wFpQA1iOBSpRpqVKwqtUrC2+FNPkyau5vu5/KreriMDulYE8kxzY87s/3FkX8VIb8xdb50AZwwzgKCi3xqddSp4HaZthXczc9vPypt4pSvn0FyFC+ZDKOSjurpbaicMMXclR3lvYrzoFdnLrx6yAGUe5JGXvXZxLWgnTA/kN08Zm3uL9SeT+GjsnKV4E2EzmKLLmvWgE47GXWjM1i6cHZpqnbmtovLROezO4g/CobLW1va7ULATZnZ/U/hIoJ2NEZnsGkly2EHbh4MbgJm1WK5f3fdXlwoMbJ/L/3NmLNenR0JP8aG28xSa5ddZ4p1pYINqm0NOPFBanackvv4IVNvi9ZOxKXdJsl+kf0Mn/P1JJ4T1inA9i1ryyF3E5syU7Xk4rkK1YNtPGbqfm4HE0juhmaihV1TOwK01zhQectmtEEJ4Twi8eIJfNzHiT3cWRczt0vdLRYpDEvyUnYtf/Gr5HCcs6Sw7nBuzgcU2RWPLWPAk+cQIkt6a6oUN8xbJBYEKRaQbgEVHUGQuy0GpwpsaM1nCjohRrtIZm8paUtu0yC78KQjSD6IbNEqtxy6x6viMFuyPJi0imSTOvgNUYrlpceRMhZ1vS+brnF6PVvkOppcQrDFyKH/ySulL7rUezHcMh+YVDv6MMLf6Mrt4a/JNlqoyGj6gE95Q8VlUWeaKgnvlpjK4TNIKag6PvTgKKU4nu5QLUs++cR8qIge5vyuFcl/qS+hmryNTivyHTNobZ3fSH3gfM2xt+4y5af4wbUh/ltEQoLMXWa69I5p3+FQHgrdliuq+xDSgK87R0FLZkqiuyYr2wU7mM9hY4NBHOJSiuGwO3wz0dp7HcqmfZl5WwCuwff+Vo0n0j74+JHplzL+B8k8m3tVQddYHpd12GA+NwNgAFrvCXrz7WOHCQ9Ub0LES0XQD4r+QtkLwkeYC9+cgJd/CIGEGxp2ZBPcy+3I2kIg6X2OKCQvLSZfec5kaiC1LTj+gJQVRGWR2YbyIFJ1S7ZvdG831bP1gggFob/rxf/cOZJBEXiovrEGp9vdspqyBYQsi1LloaQpyjRZA6jnnjfbQsOyLOnvBx9dUbEAFq1kFeFbeGqzAIP924KLUOA7AUbOztE2bLOVbCR57ASrX/JUi7fATZxq7zW7oxIF6ABW3J8zvvGwNvYj/IO+qJIW/cOLkIx9xS4KnZZrT9UyJ6ahS1prV8LELOBqwA8HqUh9Pjctk++5P05MiythuRCDNy2xR4mRldw4gR+DrlJxl3+hdzT5mo5GrqCwjMaIG3WmW3Q4JKFDD4xYWtWVWmw2oQ97JrpHbSdAGcBd1RaXKGFqwxTepyyoSjZMPvK8df1lVod80s4rcuJ/ls0mwtmMZdQI/LSB+yOqYXJjD6FAb9CwO4g4G5+loRk8sRQbxmyWfAM7jl2mvDloAjBq3iRwFG21emEu3z637qJJMllv5sr3KOxFzfOgiDc3qRjfwD8/8Bk5t9Ezz23za+KOwZmuN3TUcguW3Qa2krJA47xgJD2N+R2FVP9inKojuOFMlwtcWdjjYtcs90v9Bt03FxTFtexDe1kKYf14d++Nm7Y8fNTAJ0ojjrq769t8frlW49cVZQ9k8QmQBHuUNErZjT+bJn67gsuzT/20W/CXkX83XJPHqkoz73U6LmLaqnhYrWgl06PyoxXmOd9rL0dcitGZqm8pAnIgBtOnyxVOq4rXA9Nrs0k+dIGY59t9i+6nMUOwJjoLCXcCxJSjpgvwb8xdcxY9pvR14t5e8/KkDST6jJWo2VQCZ2cvYfsOihHxIEs2Mapxtbz4j+fFwFkYzKGQimq8JL63zh8hoOQcRAiQMxQSDM1LEWZwR4dNvT8Hr+N0bAlMrCHs9xUdW1SQAnerVfLZBQ9UA6zBbGLVYP3hNmBK1dGsOxBpBYSFxPdfEfIaGhQriQoCTUAEzUolgI5kujJd3qxqB4gbN3hRohz7Gh9n8nrVUEj7sgd184eflAl8aiU6RihAmt1PlLfmk2HQCUcM8bfos2eHphCFIY8totGcgJZDI+lxNC54+4ZWl+sNN/L1AZqMbQd0OXwjv3BygrREmI9QVqsIPISBuVxM59VWEUoM89SkJzT0SlKNq3YaCIuNLQShhfaTulGIzaktZ0Wrb9TEoQOJ2U0BTEoyLCvb7o90qeBZtS9L5vwQLVXFQccH1g68Xi16Sd+w6ANil/GpNDSeFVcppZS7a8sQwVIiq8QAw9tcKXiSUDqp8Zrh9emVe6dqvEXh36HL+3t0/wRy1ww2K/gQy4EDUWTAbut5HnMT2Iio9CF2sEzwXEt7Ldf4m986BELl4Io78ASvNJlc1wkG03v9Tt0O1YwN4Y3SwsG/tQ1Vhbqk+VjKkfNoshAHi2G6WhAhOJsrHkouEdAkj043IlBh8mExGCYRsxJMkJdqHHU0lH69lZ4DTS6HHWtC8m7Nui01LvtZC4FlX9XUr6VYU9tI55xBtoYviTJRKR9RTay3RJBOfH8WaViVBNyPOrlqyYQ7Kar9WYUhIKsR8teJvOd8tf9q2CHHd/L2278jw4qN+/aic+iyo+iwlK81Yt/uoJ2OfHmF6VULQJfAKDhi+ld88OFUzNDooebuKb/JAxvTZt+ZZQFcu5TThKcgTWu4/6upBQotP2jSyPUZClPNzY7NXk5N6knHZdgRmlp39JuSKAJoRBE/PfRuHlbHH1Os+/UzAqPThem8Kb1NC8KAOlC4Lzeo+NiQMyylC5J4SX9TJaCmNzMvCu2wAma4pthoy01lsTDwYcgdW69oKgOMy5TSxXAe9nbA11chGMk90m1hiLZuv5kOBadnWXOVbB+Z2OJZnyvqIGsLljlymRnxk1aA89tJ+fwTzHXCXmHl2lAFaMWREf1nXXcDbI1P+hpmusVR4/KPS8gycMo076kpcWDpbh3tBTJdZOuoPWvuslk2sBDB4y+ubOUdRXd5Y9+dEdXv9wqVPSkR53Rbor+HofoJWlfAhlkFPc3CPYrRs7NpZhfW2UPAobp927fssgwFeXaHZZICsdH9AHDxlZI8RnSuPUSEmas+i4yc0s/hbDuWjohxK90dJ2FlgV2IdhyS20iHn7auEPLvdt9TG4ACZklViIFGSyAcJxjxJMk2buYjseh26OsmxsR5FyD7BogAF5LKllhd1yfQZw2vhV7UiH1WO+Ro37gyiNqziH7VKcvUv2Bi+tai6d8e2DTwLjWC23/AES4JUgC1uM95E853oUqkD/6v9x/Tmz/v3pFZ07bB+3ihTQ=","i":600000};
 let unlocked = false;
 const b64d = x => Uint8Array.from(atob(x), c=>c.charCodeAt(0));
 const normPw = x => String(x).toLowerCase().replace(/[\s\-_]/g,"");
@@ -856,8 +857,8 @@ async function decryptSecret(pw){
   return JSON.parse(new TextDecoder().decode(pt));
 }
 function applySecret(d){
-  setSeats(d.seats); VENUES_SEC = d.venues; SECRET_TEL = d.tel; unlocked = true;
-  mountSeats(); renderVenues(); renderStaff();
+  setSeats(d.seats); VENUES_SEC = d.venues; SECRET_TEL = d.tel; SECRET_TELS = d.tels || {}; unlocked = true;
+  mountSeats(); renderVenues(); renderStaff(); fillTels();
 }
 function lockCard(title){
   return `<div class="lockcard"><div class="lk-ico" aria-hidden="true">🔒</div><div class="lk-main"><b>${esc(title)}</b>
@@ -907,7 +908,7 @@ $("#s-info").innerHTML = `
     <div class="fold-body simple">
     ${GEAR.map(([g,list],gi)=>`<div class="grp">${esc(g)}<i data-gcount="${gi}"></i></div><div class="grid2">${list.map((x,i)=>`<label class="chk"><input type="checkbox" data-key="gear:${gi}:${i}" data-g="${gi}"><span><b>${esc(x)}</b></span></label>`).join("")}</div>`).join("")}
     </div></details>`;
-renderVenues(); renderStaff();
+renderVenues(); renderStaff(); fillTels();
 $("#s-info").insertAdjacentHTML("beforeend", `<div class="panel appcard" id="appCard"></div>`);
 $("#s-seat").innerHTML = lockSection();
 
@@ -1380,7 +1381,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) tick(); 
 /* =====================================================================
    主畫面 App（PWA）：離線可看、有新版時提示、iPhone 主畫面版資料轉移
    ===================================================================== */
-const BUILD = "202612101357-foiu";
+const BUILD = "202612111351-u9j1";
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
 const isStandalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 let swReg = null, installEvt = null;

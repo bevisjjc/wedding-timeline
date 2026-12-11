@@ -1,7 +1,7 @@
 /* 婚禮流程 service worker（由 build.mjs 產生 site/sw.js，__BUILD__ 會換成版本號）
    策略：頁面一律「網路優先」——有網路就拿最新版並更新快取；沒網路或 4 秒內沒回應才用快取，
    所以改了流程推上線後，大家只要有網路重新打開就是新版。圖示等靜態檔用快取優先。 */
-const BUILD = "202612101357-foiu";
+const BUILD = "202612111351-u9j1";
 const CACHE = "wd-" + BUILD;
 const PAGE = new URL("./", self.registration.scope).href;
 const STATIC = ["manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
