@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#6f2220">
+<title>謝謝你的參與</title>
+<style>
+  html,body{margin:0;height:100%}
+  body{display:flex;align-items:center;justify-content:center;background:#faf6ef;color:#3b2a24;
+    font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;text-align:center;padding:24px;box-sizing:border-box}
+  main{max-width:420px}
+  .mark{font-size:44px;line-height:1;color:#a8322c;margin-bottom:18px}
+  h1{font-size:26px;letter-spacing:.12em;margin:0 0 14px;color:#6f2220;font-weight:600}
+  p{font-size:17px;line-height:1.9;margin:0 0 6px;color:#5a463e}
+  small{display:block;margin-top:22px;font-size:13px;color:#9a8a80;font-family:system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">囍</div>
+  <h1>婚禮已圓滿結束</h1>
+  <p>謝謝你來參加我們的婚禮，<br>也謝謝你的祝福與幫忙。</p>
+  <p>流程表與桌位查詢已經關閉。</p>
+  <small id="msg"></small>
+</main>
+<script>
+/* 清掉這支手機上婚禮網站留下的資料：記住的密碼、桌位金鑰、勾選紀錄、離線快取、背景程式。
+   同網域可能還有別的網站，所以只刪婚禮網站自己用的項目。 */
+(async () => {
+  let n = 0;
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith("wd:") || k.startsWith("seat:")) { localStorage.removeItem(k); n++; }
+  } catch (e) {}
+  try {
+    if (window.caches) for (const k of await caches.keys()) if (k.startsWith("wd-")) { await caches.delete(k); n++; }
+  } catch (e) {}
+  try {
+    if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations())
+      if (/\/wedding-(timeline|seat)\//.test(r.scope)) { await r.unregister(); n++; }
+  } catch (e) {}
+  if (n) document.getElementById("msg").textContent = "這支手機上的婚禮網站資料已清除。";
+})();
+</script>
+</body>
+</html>
